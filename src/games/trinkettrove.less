@@ -1,0 +1,47 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	#tt-board:before {
+		.reduceBrightness();
+		border-radius: inherit;
+	}
+
+	// above the veil of the board
+	#tt-lots {
+		position: relative;
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+
+	/* white veil of the hand */
+	#tt-hand-area {
+		background-color: var(--dark-back);
+	}
+
+	/* white pills of the player names */
+	.tt-name-pill {
+		background: var(--dark-20);
+	}
+
+	/* light score sheet of the end, inverted, cards and player names with their colors */
+	#tt-final {
+		filter: invert(.9) hue-rotate(180deg);
+
+		.tt-card,
+		.tt-final-crown,
+		.tt-final-rank,
+		.tt-final-name {
+			filter: invert(1) hue-rotate(180deg);
+		}
+	}
+
+	/* brown texts on the dark background */
+	#tt-round-label,
+	.tt-area-label,
+	.tt-panel-hand {
+		color: var(--light-80);
+	}
+}

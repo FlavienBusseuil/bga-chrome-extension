@@ -1,0 +1,70 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.nut-prop {
+		filter: var(--ext-bright) drop-shadow(-3px -5px 2px #38241825) drop-shadow(0 -9px 9px #38241815);
+	}
+
+	.nut-track-image {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	--ext-overall-color: #000000A0;
+
+	/* light wood of the game: darkened and partly greyed */
+	#overall-content:before {
+		backdrop-filter: grayscale(.6);
+	}
+
+	/* the wood is also painted on these areas, over the darkening */
+	#game_play_area_wrap,
+	.nut-game {
+		background: transparent !important;
+	}
+
+	.titleBarBorder();
+
+	/* brown on the wood, now dark */
+	.nut-round {
+		color: var(--light-80);
+	}
+
+	/* teams in the player panels and the banner */
+	.nut-panel-team-peanut,
+	.np-roster-peanut .np-roster-name {
+		color: hsl(85 43% 55%);
+	}
+
+	.nut-panel-team-acorn,
+	.np-roster-acorn .np-roster-name {
+		color: hsl(36 66% 60%);
+	}
+
+	/* banner of the teams: white veil */
+	.np-roster {
+		background: var(--dark-back);
+	}
+
+	.np-roster-team,
+	.np-roster-members {
+		color: var(--light-80);
+	}
+
+	/* light bubble of the answer (border-image) and button of the last round, inverted (not fully: dark brown, not black) */
+	.nut-answer-panel,
+	.np-lastlink {
+		filter: invert(.88) hue-rotate(180deg);
+	}
+
+	.nut-answer-input {
+		background-color: hsl(38 45% 88%);
+	}
+
+	/* yellow button with its colors */
+	.nut-answer-panel .nut-submit-guess {
+		filter: invert(1) hue-rotate(180deg);
+	}
+}

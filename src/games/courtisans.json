@@ -1,0 +1,9 @@
+{
+	"sideMenu": {
+		"playerPanel": ".mf_zone_player",
+		"iconBackground": "#1f6f74",
+		"iconBackgroundDark": "#1f6f74",
+		"iconColor": "#eee",
+		"iconColorDark": "#eee"
+	}
+}

@@ -1,0 +1,36 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+
+	/* frame of the hand, black, like the frames of the opponents */
+	#myhand_wrap {
+		border-color: hsla(0, 0%, 100%, .25);
+	}
+
+	.sort_button,
+	.toggle_opponents_button {
+		.defaultButton();
+
+		&:hover {
+			.defaultButtonOver();
+		}
+	}
+
+	.declare_nine_button {
+		.blueButton();
+
+		&:hover {
+			.blueButtonOver();
+		}
+	}
+
+	/* counters of the player panels, and texts without a color of their own */
+	.player_score_value,
+	.player_card_count_value,
+	.player_card_count,
+	.player_hand_name,
+	#deck_count {
+		color: var(--light-80);
+	}
+}

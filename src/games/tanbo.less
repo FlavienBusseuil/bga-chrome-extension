@@ -1,0 +1,33 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	#tb-svg {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* own dark background of the game, replaced by the dark background of BGA (inline style) */
+	background-color: #1b3d57 !important;
+	/* coordinates on the wooden frame: light in the dark mode of the game, not readable */
+	--tb-label: #231f20;
+
+	.titleBarBorder();
+
+	/* zoom buttons, shown by a preference */
+	.tb-zbtn {
+		background: hsl(206 30% 25% / .85);
+		border-color: hsl(0 0% 100% / .3);
+		color: var(--light-80);
+
+		&:hover:not(:disabled) {
+			background: hsl(206 30% 32%);
+		}
+	}
+
+	/* black stone of the player in the panels (not the white one) */
+	.tb-panel-stone:has([stop-color="#383838"]) {
+		filter: var(--highlight-min);
+	}
+}

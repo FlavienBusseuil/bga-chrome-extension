@@ -1,0 +1,16 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	#rg-market-track:before {
+		.reduceBrightness();
+	}
+
+	.rg-hex-svg {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+}

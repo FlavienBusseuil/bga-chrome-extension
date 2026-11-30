@@ -1,0 +1,72 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.ff-palette-piece {
+		filter: var(--ext-bright);
+	}
+
+	.ff-palette-piece-selected {
+		filter: var(--ext-bright) drop-shadow(0 0 2px #155eef) drop-shadow(0 0 3px #155eef);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+
+	/* own dark mode of the game, only applied with the dark theme of the OS (prefers-color-scheme) */
+	#game-area,
+	#game_play_area {
+		background-color: #1d2b2e;
+		background-image: radial-gradient(circle at 18% 12%, hsla(0, 0%, 100%, .06) 0 1px, transparent 2px), radial-gradient(circle at 83% 67%, rgba(0, 0, 0, .3) 0 1px, transparent 2px), repeating-linear-gradient(120deg, hsla(0, 0%, 100%, .03) 0 1px, transparent 1px 24px), linear-gradient(145deg, #26373a, #162326 55%, #243034);
+		color: #edf5f6;
+	}
+
+	.ff-offer-area,
+	.ff-player-board-header {
+		background: rgba(18, 31, 34, .86);
+		color: #edf5f6;
+	}
+
+	.ff-round-display {
+		color: #dcebed;
+	}
+
+	.ff-connector-picker,
+	.ff-piece-tray,
+	.ff-piece-tray-header {
+		background: #24363a;
+		border-color: #78959b;
+		color: #edf5f6;
+	}
+
+	.ff-board-zoom-button,
+	.ff-piece-tray-content button {
+		background: #30464b;
+		border-color: #78959b;
+		color: #f4fbfc;
+
+		&:hover:not(:disabled) {
+			background: #3b575d;
+		}
+	}
+
+	.ff-connector-remove-choice {
+		background: #31464b;
+		border-color: #93aeb3;
+	}
+
+	/* white veil (inline style) of the offers */
+	#game_play_area > div:has(> #ff_offer_area) {
+		background: var(--dark-back) !important;
+	}
+
+	/* money in the player panels */
+	.ff-player-panel-money {
+		color: hsl(120 50% 55%);
+	}
+
+	.ff-player-name {
+		text-shadow: none !important;
+	}
+}

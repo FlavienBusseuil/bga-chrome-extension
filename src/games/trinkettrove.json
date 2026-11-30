@@ -1,0 +1,13 @@
+{
+	"customBack": true,
+	"overlay": true,
+	"playersBack": [
+		".tt-zero-marker[style*=\"background: #{{player_color}}\"]"
+	],
+	"playersBorder": [
+		".tt-name-pill[style*=\"border-color: #{{player_color}}\"]"
+	],
+	"playersTextColor": [
+		".tt-name-pill[style*=\"border-color: #{{player_color}}\"]"
+	]
+}

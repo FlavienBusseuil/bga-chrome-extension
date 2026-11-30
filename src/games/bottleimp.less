@@ -1,0 +1,39 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.imp_cardontable,
+	.imp_devil_list div,
+	.imp_square_card {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+
+	/* colors of the suits (track of the numbers) */
+	.imp_suit_color_1 {
+		background-color: hsl(10 74% 44%);
+	}
+
+	.imp_suit_color_2 {
+		background-color: hsl(212 42% 42%);
+	}
+
+	.imp_suit_color_3 {
+		background-color: hsl(102 31% 38%);
+	}
+
+	/* player aid (only for the players) */
+	#imp_player_aid > div {
+		background-color: hsl(39 25% 20%);
+		border-color: var(--dark-40);
+		color: var(--light-80);
+	}
+
+	#imp_player_aid > .imp_aid_played {
+		background-color: hsl(43 8% 30%);
+		color: hsl(0 0% 65%);
+	}
+}

@@ -1,0 +1,45 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.greycards,
+	.cardcentral2,
+	.cardcentral3,
+	.cardcentral4,
+	.cardcentral5,
+	.cardsblue,
+	.cardsgreen,
+	.cardsred,
+	.card21,
+	.cardback {
+		&:before {
+			.reduceBrightness();
+			border-radius: 5%;
+		}
+	}
+
+	.minikinsCard {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+
+	/* player names over the areas */
+	#game_play_area .names {
+		text-shadow: none;
+	}
+
+	/* counters of the player panels */
+	.doubleempty {
+		color: var(--light-80);
+	}
+
+	.zoomin_left,
+	.zoomin_right,
+	.zoomout_left,
+	.zoomout_right {
+		filter: invert(0.9);
+	}
+}

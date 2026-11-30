@@ -1,0 +1,11 @@
+{
+	"customBack": true,
+	"overlay": true,
+	"sideMenu": {
+		"playerPanel": "gfe-board-{{player_id}}",
+		"iconBackground": "#4c9a3c",
+		"iconBackgroundDark": "#3b7a2f",
+		"iconColor": "#eee",
+		"iconColorDark": "#eee"
+	}
+}

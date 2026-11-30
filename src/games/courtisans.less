@@ -1,0 +1,24 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.mf_item_front,
+	.mf_item_back {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* light parchment of the game (pseudo-element, not copied by the overlay), inverted */
+	body:before {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	.titleBarBorder();
+
+	/* help popup, dark text on its dark background */
+	.mf_help,
+	.mf_help_goal p {
+		color: var(--light-80);
+	}
+}

@@ -1,0 +1,41 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.gfe-sheet:before {
+		.reduceBrightness();
+	}
+
+	.gfe-tray-tile {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	--ext-overlay-color: #0002;
+
+	.titleBarBorder();
+
+	#bga-zoom_controls {
+		--bga-zoom-button-color: var(--light-80);
+	}
+
+	/* black outline of the selected tile */
+	.gfe-tray-tile-selected {
+		box-shadow: 0 0 0 3px var(--light-80);
+	}
+
+	.gfe-tray-tile:focus-visible {
+		outline-color: var(--light-80);
+	}
+
+	/* round, with the color of the active player, black at the end of the game */
+	#gfe-round-info[style*="color: black"] {
+		color: var(--light-80) !important;
+	}
+
+	/* tiles in the logs */
+	.gfe-log-tile path {
+		stroke: var(--light-80);
+	}
+}

@@ -1,0 +1,27 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	#game_play_area .stockitem,
+	.rebelprincess-card-front,
+	.rebelprincess-card-back,
+	.rebelprincess-round-card-front,
+	.rebelprincess-round-card-back,
+	.rebelprincess-princess-card,
+	.rebelprincess-princess-card.exhausted.rebelprincess-princess-card--effect-active {
+		filter: var(--ext-bright);
+	}
+
+	.rebelprincess-cards .stockitem.disabled,
+	.rebelprincess-card.disabled {
+		filter: var(--ext-bright) brightness(.7);
+	}
+
+	.rebelprincess-princess-card.exhausted {
+		filter: var(--ext-bright) saturate(.55) brightness(.82);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+}

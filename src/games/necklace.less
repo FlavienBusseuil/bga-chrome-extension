@@ -1,0 +1,18 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.nk-board:before {
+		.reduceBrightness();
+		z-index: 1;
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+
+	/* black stone and edges of the player in the panels (not the white ones) */
+	.nk-panel-stone:has([fill="url(#nk-grad-000000)"]),
+	.nk-panel-sides:has([fill="#000000"]) {
+		filter: var(--highlight-min);
+	}
+}

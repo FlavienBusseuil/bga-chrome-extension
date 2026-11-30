@@ -1,0 +1,35 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.bae_card_img,
+	.bae_overlay_sprite {
+		filter: var(--ext-bright);
+	}
+
+	.bae_board_canvas:before {
+		.reduceBrightness();
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* own dark background of the game, replaced by the dark background of BGA (inline style) */
+	background-color: #0b1120 !important;
+
+	.titleBarBorder();
+
+	/* light score sheet of the end, inverted */
+	.bae_scorepad {
+		filter: invert(1) hue-rotate(180deg);
+
+		/* icons with their colors */
+		.bae_scorepad_svg {
+			filter: invert(1) hue-rotate(180deg);
+		}
+
+		/* white cells: dark brown once inverted */
+		td {
+			background-color: hsl(35 40% 94%);
+		}
+	}
+}

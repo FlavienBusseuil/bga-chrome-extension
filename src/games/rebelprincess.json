@@ -1,0 +1,8 @@
+{
+	"playersTextColor": [
+		".rebelprincess-player-name[style*=\"--rp-player-color:#{{player_color}}\"]"
+	],
+	"playersBorder": [
+		".rebelprincess-player-name[style*=\"--rp-player-color:#{{player_color}}\"]"
+	]
+}

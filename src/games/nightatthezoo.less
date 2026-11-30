@@ -1,0 +1,41 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+
+	/* "draw" banner of the logs, pure purple */
+	.new_draft {
+		background: hsl(300 100% 15%);
+		outline-color: hsl(300 100% 15%);
+	}
+
+	/* title of the tooltips */
+	.tooltip_title {
+		color: hsl(124 30% 65%);
+	}
+
+	/* score popup */
+	#scoreModal {
+		.modal-content {
+			background-color: hsl(214 86% 16%);
+			color: var(--light-80);
+		}
+
+		.close {
+			color: var(--light-80);
+		}
+
+		.tooltip_bigtitle {
+			color: hsl(224 43% 75%);
+		}
+
+		.score_table th {
+			background-color: hsl(0 0% 25%);
+			color: var(--light-80);
+		}
+
+		.score_table td {
+			color: var(--light-80);
+		}
+	}
+}
