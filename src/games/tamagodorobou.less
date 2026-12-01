@@ -1,0 +1,17 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+	.td-card,
+	.td-dinosaur,
+	.td-deck-back {
+		filter: var(--ext-bright);
+	}
+
+	.td-dinosaur.td-face-down {
+		filter: grayscale(.7) brightness(.72) var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+}

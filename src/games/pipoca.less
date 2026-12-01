@@ -1,0 +1,21 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+	.pipoca-card .pipoca-card-back,
+	.pipoca-card .pipoca-card-front,
+	.pipoca-pot-card .pipoca-pot-card-back,
+	.pipoca-pot-card .pipoca-pot-card-front {
+		filter: var(--ext-bright);
+	}
+
+	.pipoca-box .pipoca-table:before {
+		.reduceBrightness();
+		border-radius: 2px;
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	--ext-overlay-color: #fff5; // inverted with the overlay: darkens it
+
+	.titleBarBorder();
+}
