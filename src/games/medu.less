@@ -1,0 +1,11 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+	#board {
+		position: relative;
+
+		&:before {
+			.reduceBrightness();
+		}
+	}
+}

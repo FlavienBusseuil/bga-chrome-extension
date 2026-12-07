@@ -1,0 +1,11 @@
+{
+	"customBack": true,
+	"overlay": true,
+	"recommendedColor": {
+		"hue": 30,
+		"saturation": 25
+	},
+	"playersBack": [
+		"#player-table-{{player_id}} .umrs-player-dot"
+	]
+}

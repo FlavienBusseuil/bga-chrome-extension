@@ -1,0 +1,35 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+	.card,
+	.card_back {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+
+	/* white background of the "Thematic" preference */
+	#overall-content[style*="background: rgb(255, 255, 255)"] {
+		background: hsl(0 0% 22%) !important;
+	}
+
+	/* black veil of the game, lost on the dark background */
+	.card_table_cell.preview_cell,
+	.card_table_cell.selectable_grid {
+		background: hsl(0 0% 100% / .2);
+	}
+
+	/* black rotten die */
+	.dicespace.dice_-1:after {
+		filter: invert(0.9);
+	}
+
+	#deck_hand_wrap,
+	.wrap_label,
+	.normal_dice_wrap,
+	.rotten_dice_wrap {
+		color: var(--light-80);
+	}
+}

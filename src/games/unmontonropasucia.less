@@ -1,0 +1,36 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+	.umrs-card,
+	.umrs-deck-card,
+	.umrs-pile-visual {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	--ext-overlay-color: #fff4;
+
+	.titleBarBorder();
+
+	#umrs-container,
+	.umrs-empty-discard,
+	.umrs-empty-pile-msg,
+	.umrs-card-destination-tag,
+	.umrs-card-destination-tag.umrs-tag-assigned {
+		color: var(--light-80);
+	}
+
+	.umrs-player-label,
+	#umrs-container.umrs-final-round .umrs-deck-final-label {
+		color: var(--light-80);
+		text-shadow: none;
+	}
+
+	/* names on the wood */
+	.umrs-player-label {
+		background: var(--dark-back);
+		border-radius: 6px;
+		padding: 0 6px;
+	}
+}

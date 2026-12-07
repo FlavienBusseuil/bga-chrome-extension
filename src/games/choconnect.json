@@ -1,0 +1,5 @@
+{
+	"playersTextColor": [
+		".choconnect-tile[style*=\"#{{player_color}}\"]"
+	]
+}

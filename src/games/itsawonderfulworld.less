@@ -12,6 +12,11 @@ html[data-theme=dark].bgaext_dark {
 		background-color: var(--dark-back);
 	}
 
+	/* light text of the dark mode: dark halo instead of the white one of the game */
+	.player-board.spectator-mode {
+		text-shadow: 0 0 2px #000, 0 0 1px #000 !important;
+	}
+
 	.avatar_active {
 		filter: none;
 	}
@@ -21,15 +26,33 @@ html[data-theme=dark].bgaext_dark {
 		color: #000;
 	}
 
-	.iww-tab {
+	/* #iww-tab-all: black text in the own dark mode of the game */
+	.iww-tab,
+	#iww-tab-all {
 		background-color: var(--dark-20);
 		color: var(--light-80);
 	}
 
 	.iww-tab.iww-tab-selected,
-	.iww-tab:not(.iww-tab-selected):hover {
+	.iww-tab:not(.iww-tab-selected):hover,
+	#iww-tab-all.iww-tab-selected,
+	#iww-tab-all:not(.iww-tab-selected):hover {
 		background-color: #000;
 		color: #fff;
+	}
+
+	.bgabutton.bgabutton_checkbox,
+	.iww-selectAll {
+		.defaultButton();
+
+		&:hover {
+			.defaultButtonOver();
+		}
+	}
+
+	.head_warning {
+		background-color: var(--orange-30);
+		color: var(--light-80);
 	}
 
 	.doubletime_infos {

@@ -1,0 +1,8 @@
+{
+	"playersBorder": [
+		"[id^=\"mate_historycard_{{player_id}}_\"]"
+	],
+	"playersTextColor": [
+		".mate_playertablename[style*=\"#{{player_color}}\"]"
+	]
+}

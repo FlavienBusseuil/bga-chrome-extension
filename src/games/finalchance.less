@@ -1,0 +1,37 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+	.team_cards,
+	.handcard {
+		filter: var(--ext-bright);
+	}
+
+	.matchday_cards:before {
+		.reduceBrightness();
+		border-radius: inherit;
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	.handcards_label {
+		color: var(--light-80);
+	}
+
+	.league_label_fantasy {
+		background-color: hsl(202 38% 45%);
+	}
+
+	.league_label_history {
+		background-color: hsl(0 28% 42%);
+	}
+
+	.tooltip-container-standings {
+		background-color: var(--dark-20) !important;
+		border-color: hsl(0 0% 100% / .2);
+		color: var(--light-80);
+
+		span[style*="#000000"] {
+			color: var(--light-80) !important;
+		}
+	}
+}

@@ -1,0 +1,23 @@
+@import "./common";
+
+.playerTint(@color) {
+	background-image: linear-gradient(fade(@color, 15%), fade(@color, 15%)) !important;
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* player areas tinted with the color of the player */
+	.whiteblock.playertable_FF0000 { .playerTint(#ff0000); }
+	.whiteblock.playertable_008000 { .playerTint(#008000); }
+	.whiteblock.playertable_0000FF { .playerTint(#0000ff); }
+	.whiteblock.playertable_FFA500 { .playerTint(#ffa500); }
+	.whiteblock.playertable_773300 { .playerTint(#773300); }
+	.whiteblock.playertable_800080 { .playerTint(#800080); }
+
+	.yaku_button {
+		.defaultButton();
+
+		&:hover {
+			.defaultButtonOver();
+		}
+	}
+}

@@ -1,0 +1,12 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+	#bx-board:before {
+		.reduceBrightness();
+		border-radius: inherit;
+	}
+
+	.bx-tile-icon {
+		filter: var(--ext-bright);
+	}
+}

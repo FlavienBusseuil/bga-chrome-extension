@@ -1,0 +1,42 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_dark {
+	.blastradius-num-1 {
+		color: hsl(187 48% 60%);
+	}
+
+	.blastradius-num-2,
+	.blastradius-num-6 {
+		color: var(--red-80);
+	}
+
+	.blastradius-num-3 {
+		color: hsl(300 12% 75%);
+	}
+
+	.blastradius-num-4,
+	.blastradius-num-5 {
+		color: hsl(210 71% 65%);
+	}
+
+	#concede-button {
+		outline-color: var(--light-80);
+	}
+
+	#concede-label,
+	#concede-icon {
+		color: var(--light-80);
+	}
+
+	#blastradius-replace-status,
+	#blastradius-replace-title {
+		background-color: inherit;
+		color: inherit;
+	}
+
+	.bgabutton.blastradius-btn-gray,
+	.blastradius-hide-status .bgabutton,
+	.blastradius-hide-title .bgabutton {
+		.disabledButton();
+	}
+}

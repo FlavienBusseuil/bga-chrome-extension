@@ -1,0 +1,5 @@
+{
+	"playersTextColor": [
+		".blastradius-name-{{player_color}}"
+	]
+}

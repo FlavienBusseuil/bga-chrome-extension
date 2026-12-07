@@ -1,0 +1,35 @@
+@import "./common";
+
+.playerTint(@color) {
+	background-image: linear-gradient(fade(@color, 15%), fade(@color, 15%)) !important;
+}
+
+html[data-theme=dark].bgaext_bright {
+	.card,
+	.stock_card_border {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* center area tinted with the color of the last player */
+	.whiteblock.playertable_008000 { .playerTint(#008000); }
+	.whiteblock.playertable_982fff { .playerTint(#982fff); }
+	.whiteblock.playertable_72c3b1 { .playerTint(#72c3b1); }
+	.whiteblock.playertable_f07f16 { .playerTint(#f07f16); }
+
+	.whiteblock.red_player { .playerTint(#ff0000); }
+	.whiteblock.double_red_player { background-image: linear-gradient(fade(#c80000, 35%), fade(#c80000, 35%)) !important; }
+
+	.playertablename {
+		text-shadow: none;
+	}
+
+	.aid_button {
+		.defaultButton();
+
+		&:hover {
+			.defaultButtonOver();
+		}
+	}
+}

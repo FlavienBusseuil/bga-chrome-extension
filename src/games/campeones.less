@@ -1,0 +1,43 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+	#cmp_main:before {
+		.reduceBrightness();
+	}
+
+	.cmp_card,
+	.cmp_special_shot_img {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* cream #f4f1d2 of the game */
+	.cmp_overlay_box,
+	.cmp_ability,
+	.cmp_signings_button {
+		background-color: hsl(54 63% 15%);
+		border-color: hsl(0 0% 100% / .3) !important;
+		color: var(--light-80);
+	}
+
+	/* texts drawn over the popup */
+	:is(.cmp_result_text, .cmp_goalkeeper_text, .cmp_transfer_info) {
+		color: var(--light-80);
+
+		&.cmp_shoot,
+		.cmp_shoot {
+			color: var(--red-80);
+		}
+
+		&.cmp_pass,
+		.cmp_pass {
+			color: hsl(134 53% 55%);
+		}
+
+		&.cmp_defense,
+		.cmp_defense {
+			color: hsl(216 77% 65%);
+		}
+	}
+}
