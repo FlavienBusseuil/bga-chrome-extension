@@ -476,6 +476,9 @@ const initGamesObserver = (config: Configuration, gameName: string) => {
 	const preventAutoStart = !config.replayWithAutoStart();
 
 	if (quitToLobby || preventAutoStart) {
+		// handled by the content script of the top frame (also when the game is not in a frame)
+		const navigateTop = (url: string) => window.top?.postMessage({ bgaextNavigate: url }, window.location.origin);
+
 		waitForObj('#page-title').then((actionsContainer) => {
 			const setButtons = () => {
 				if (quitToLobby) {
@@ -489,7 +492,7 @@ const initGamesObserver = (config: Configuration, gameName: string) => {
 						// add new href
 						newButton.href = `${bgaUrl}/lobby`;
 						newButton.target = "_parent";
-						newButton.addEventListener("click", () => window.parent.location.href = newButton.href);
+						newButton.addEventListener("click", () => navigateTop(newButton.href));
 					}
 				}
 
@@ -503,11 +506,12 @@ const initGamesObserver = (config: Configuration, gameName: string) => {
 						// add new href
 						newButton.href = `${bgaUrl}/gamepanel?game=${gameName}`;
 						newButton.target = "_parent";
-						newButton.addEventListener("click", () => window.parent.location.href = newButton.href);
+						newButton.addEventListener("click", () => navigateTop(newButton.href));
 					}
 				}
 			};
 
+			setButtons();
 			const backObserver = new MutationObserver(setButtons);
 			backObserver.observe(actionsContainer, { childList: true, subtree: true });
 		});

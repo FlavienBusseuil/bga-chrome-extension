@@ -3,6 +3,7 @@ import { isNumber } from './js/utils/misc/isNumber';
 import { waitForObj } from './js/utils/misc/wait';
 import { locationChangeManager } from './js/utils/misc/locationChangeManager';
 import { getUrl, isMobile, isFirefox } from "./js/utils/browser";
+import { bgaUrl } from "./js/utils/constants";
 import {
 	buildMainCss,
 	initGamesObserver,
@@ -25,10 +26,21 @@ import {
 } from './js/ui/content/functions';
 import { getGameConfig as getGameFileConfig, loadGameConfig as loadGameFileConfig } from "./js/config/games";
 
-// The script is injected in every frame: in an iframe, only a game (like #gameIframe of the table view)
+// The script is injected in every frame: in an iframe, only a game (like the game frame of the table view)
 // or a replay (/archive/archive/frame.html in the replay page) needs it
 const isTopFrame = window.self === window.top;
 const isGameFrame = !isTopFrame && /^\/(\d+\/[^/]+|archive\/)/.test(window.location.pathname);
+
+// The buttons replaced in the game frame (sandboxed by BGA, it can't navigate the top window) ask the top frame to navigate
+if (isTopFrame) {
+	window.addEventListener('message', (event) => {
+		const url = event.data?.bgaextNavigate;
+
+		if (event.origin === window.location.origin && typeof url === 'string' && url.startsWith(`${bgaUrl}/`)) {
+			window.location.href = url;
+		}
+	});
+}
 
 const config = new ConfigurationWithGames();
 let currentObserver: MutationObserver | null = null;
@@ -274,17 +286,6 @@ const manageLocationChange = (pathname: string) => {
 	}
 
 	if (pageName === 'tableview') {
-		const quitToLobby = config.getQuitGameTo() === 'lobby';
-		const preventAutoStart = !config.replayWithAutoStart();
-
-		if (quitToLobby || preventAutoStart) {
-			waitForObj('#gameIframe').then((elt) => {
-				const iframe = elt as HTMLIFrameElement;
-				iframe.sandbox.add("allow-top-navigation");
-				iframe.src = `${iframe.src}&bgaext=true`;
-			});
-		}
-
 		setHtmlClass(pageName);
 		return 'general';
 	}
