@@ -539,8 +539,8 @@ a.gamename:is(:link, :visited):is(:hover, :active) {
 }
 
 .bga-link--active,
-.bga-link-inside a:not(.playername, .gamename, .bgabutton):active,
-.bga-link-inside a:not(.playername, .gamename, .bgabutton):hover,
+.bga-link-inside a:not(.playername, .gamename, .bgabutton, .bga-button):active,
+.bga-link-inside a:not(.playername, .gamename, .bgabutton, .bga-button):hover,
 .bga-link:active,
 .bga-link:hover {
   text-decoration: underline;
@@ -607,11 +607,11 @@ a.gamename:is(:link, :visited):is(:hover, :active) {
   }
 }
 
-.bga-link-inside a:not(.playername, .gamename, .bgabutton) {
+.bga-link-inside a:not(.playername, .gamename, .bgabutton, .bga-button) {
   color: var(--blue-80);
 }
 
-.bga-link-inside a:not(.playername, .gamename, .bgabutton):hover {
+.bga-link-inside a:not(.playername, .gamename, .bgabutton, .bga-button):hover {
   color: var(--blue-90);
 }
 
