@@ -1,5 +1,9 @@
 # Changelog
 
+## [v2.1.12](https://github.com/FlavienBusseuil/bga-chrome-extension/tree/v2.1.12) (2026-12-11)
+
+[Full Changelog](https://github.com/FlavienBusseuil/bga-chrome-extension/compare/v2.1.11...v2.1.12)
+
 ## [v2.1.11](https://github.com/FlavienBusseuil/bga-chrome-extension/tree/v2.1.11) (2026-12-07)
 
 [Full Changelog](https://github.com/FlavienBusseuil/bga-chrome-extension/compare/v2.1.10...v2.1.11)
