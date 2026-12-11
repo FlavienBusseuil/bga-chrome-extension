@@ -124,6 +124,11 @@ input:not(.soundVolumeSlider)[type=range]:focus::-ms-thumb {
   --game-bga-color-white: transparent;
 }
 
+/* but the buttons placed by the game in the title text (e.g. the confirm button of chakra) take their text color from it */
+#pagemaintitletext .bgabutton {
+  --game-bga-color-white: #fff;
+}
+
 
 html[data-theme=dark] {
   .gamestart_overlay {
