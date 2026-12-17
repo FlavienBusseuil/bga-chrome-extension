@@ -1,12 +1,12 @@
 const STYLE_ELT_ID = 'bgaext-theme-colors';
 
-const changeDarkColors = (hue: number, saturation: number) => {
-  let style = document.getElementById(STYLE_ELT_ID);
+const changeDarkColors = (hue: number, saturation: number, doc: Document = document) => {
+  let style = doc.getElementById(STYLE_ELT_ID);
 
   if (!style) {
-    style = document.createElement('style');
+    style = doc.createElement('style');
     style.id = STYLE_ELT_ID;
-    document.head.appendChild(style);
+    doc.head.appendChild(style);
   }
 
   if (hue < 0) {
@@ -40,22 +40,22 @@ html.dark body {
   }
 };
 
-const changeDarkBrightness = (val: number) => {
+const changeDarkBrightness = (val: number, doc: Document = document) => {
   if (val === 100) {
-    document.documentElement.classList.remove("bgaext_bright");
-    document.body.style.removeProperty("--ext-bright");
-    document.body.style.removeProperty("--ext-alpha");
+    doc.documentElement.classList.remove("bgaext_bright");
+    doc.body.style.removeProperty("--ext-bright");
+    doc.body.style.removeProperty("--ext-alpha");
   } else {
-    document.documentElement.classList.add("bgaext_bright");
+    doc.documentElement.classList.add("bgaext_bright");
 
     if (val === 90) {
-      document.body.style.removeProperty("--ext-bright");
-      document.body.style.removeProperty("--ext-alpha");
+      doc.body.style.removeProperty("--ext-bright");
+      doc.body.style.removeProperty("--ext-alpha");
     } else {
       const brightness = val / 100;
       const alpha = Math.round((1 - brightness) * 255).toString(16).padStart(2, '0').toUpperCase();
-      document.body.style.setProperty("--ext-bright", `brightness(${brightness})`);
-      document.body.style.setProperty("--ext-alpha", `#000000${alpha}`);
+      doc.body.style.setProperty("--ext-bright", `brightness(${brightness})`);
+      doc.body.style.setProperty("--ext-alpha", `#000000${alpha}`);
     }
   }
 };

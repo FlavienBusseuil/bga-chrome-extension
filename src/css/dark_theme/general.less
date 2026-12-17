@@ -1887,12 +1887,38 @@ button.bga-dropdown-option:hover {
   color: var(--light-80);
 }
 
+/* Own header of the pages of a game (replay, table view of the studio) */
+.bga-archive-topbar,
+.bga-tableview-topbar {
+  background: var(--dark-10) !important;
+  color: var(--light-80);
+}
+
+.bga-archive-topbar .text-bga-gray-141,
+.bga-tableview-topbar .text-bga-gray-141 {
+  color: var(--light-50);
+}
+
+.bga-archive-topbar .hover\:bg-bga-gray-211:hover,
+.bga-tableview-topbar .hover\:bg-bga-gray-211:hover {
+  background-color: var(--dark-30);
+}
+
+.bga-archive-topbar .hover\:text-bga-gray-78:hover,
+.bga-tableview-topbar .hover\:text-bga-gray-78:hover {
+  color: var(--light-80);
+}
+
+html .bga-tableview-topbar .bga-tableview-turn-status {
+  color: var(--red-80);
+}
+
 /* Page replay */
 #gamereview-module .gamelogreview {
   background: var(--dark-40);
 }
 
-/* Page replay */
+/* Preferences page */
 #preferences-module textarea {
   background: var(--dark-20);
   color: var(--light-80);

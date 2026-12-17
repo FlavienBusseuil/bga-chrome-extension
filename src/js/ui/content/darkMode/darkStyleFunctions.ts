@@ -1,10 +1,10 @@
 import { isNumber } from "../../../utils/misc/isNumber";
 import { waitForObj } from "../../../utils/misc/wait";
 import { hexToRgb } from "../../../utils/misc/colors";
+import { gameFrameContainerSelector } from "../../../utils/constants";
 import { getGameConfig, getGameStyle, hasPageScript, loadGameConfig } from "../../../config/games";
-import { ARCHIVE_FLOATING_MENU_CSS } from "../../../config/configuration.constants";
 import { PlayerData, getPlayersData, getPlayersPossibleColors } from "../players";
-import { createStyle, getFile, getDarkStyle, saveDarkStyle, DarkStyle } from "./darkStyleCommonFunctions";
+import { createStyle, getFile, getDarkStyle, saveDarkStyle, DarkStyle, cookieName } from "./darkStyleCommonFunctions";
 
 const pageInfo = window.location.pathname.substring(1).split("/");
 const cssContents: Record<string, string> = {};
@@ -79,13 +79,13 @@ _init().then(() => {
     playersStyleComponent = createStyle('bgaext-players-style');
 
     if (gameStyle !== undefined) {
-      gameStyleComponent.textContent = (mode === "archive") ? `${gameStyle}${ARCHIVE_FLOATING_MENU_CSS}` : gameStyle;
+      gameStyleComponent.textContent = gameStyle;
       return;
     }
 
     getGameStyle(gameName).then(content => {
       cssContents[gameStyleFile] = content ?? "";
-      gameStyleComponent.textContent = (mode === "archive") ? `${cssContents[gameStyleFile]}${ARCHIVE_FLOATING_MENU_CSS}` : cssContents[gameStyleFile];
+      gameStyleComponent.textContent = cssContents[gameStyleFile];
     });
   }
 });
@@ -392,6 +392,22 @@ const _onBgaTogglerAction = (evt: Event) => {
 document.addEventListener('click', _onBgaTogglerAction, true);
 document.addEventListener('keydown', _onBgaTogglerAction, true);
 
+// when the page has its own header for the game (replay, table view of the studio), the selector is in this header
+// (top frame) and not in the game frame: the game frame follows its choice
+if (mode !== "general" && window.frameElement?.closest(gameFrameContainerSelector)) {
+  window.addEventListener('storage', (evt) => {
+    if (evt.key !== cookieName || !themeStyleComponent || document.getElementById('bga_extension_dark_mode_icon')) {
+      return;
+    }
+    if (getDarkStyle() === 'on') {
+      _setDarkStyle();
+    } else {
+      _setNativeStyle();
+    }
+    _manageHtmlTag();
+  });
+}
+
 const _manageHtmlTag = () => {
   // ensure that the "bgaext_dark" class is well placed for games that used to manage their own dark mode like "Concept"
   // if the game try to remove the class "bgaext_dark", it put it back immediately
@@ -483,7 +499,10 @@ const _initClassObserver = () => {
 };
 
 export const setDarkStyle = (newGameName: string, newDarkMode: DarkStyle) => {
-  gameName = newGameName;
+  // the selector of a game in a page of the website (header of the replay page) keeps the style of the website
+  if (mode !== "general" || ['general', 'studio'].includes(newGameName)) {
+    gameName = newGameName;
+  }
   console.log(`[bga extension] set dark style to ${newDarkMode} for ${newGameName}`);
 
   const darkMode = getDarkStyle();

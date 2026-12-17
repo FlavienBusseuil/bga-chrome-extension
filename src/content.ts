@@ -3,7 +3,7 @@ import { isNumber } from './js/utils/misc/isNumber';
 import { waitForObj } from './js/utils/misc/wait';
 import { locationChangeManager } from './js/utils/misc/locationChangeManager';
 import { getUrl, isMobile, isFirefox } from "./js/utils/browser";
-import { bgaUrl } from "./js/utils/constants";
+import { bgaUrl, gameFrameContainerSelector, gameHeaderSelector } from "./js/utils/constants";
 import {
 	buildMainCss,
 	initGamesObserver,
@@ -21,6 +21,7 @@ import {
 	setEloStyle,
 	setBeginnerStatusStyle,
 	initDarkMode,
+	removeDarkMode,
 	refreshMutedPlayers,
 	displayInformationPopup
 } from './js/ui/content/functions';
@@ -38,6 +39,23 @@ if (isTopFrame) {
 
 		if (event.origin === window.location.origin && typeof url === 'string' && url.startsWith(`${bgaUrl}/`)) {
 			window.location.href = url;
+		}
+
+		// The game frame sends its game: when the page has its own header for the game (replay, table view of the studio,
+		// created after the frame), the selector is in this header and the game frame removes its own one (its bar is hidden)
+		const frameGame = event.data?.bgaextFrameGame;
+
+		if (event.origin === window.location.origin && typeof frameGame === 'string') {
+			configReady?.then(() => waitForObj(gameHeaderSelector)).then(() => {
+				initDarkMode(config, frameGame);
+				(event.source as Window | null)?.postMessage({ bgaextPageHeader: true }, event.origin);
+			});
+		}
+	});
+} else {
+	window.addEventListener('message', (event) => {
+		if (event.origin === window.location.origin && event.source === window.parent && event.data?.bgaextPageHeader) {
+			removeDarkMode();
 		}
 	});
 }
@@ -133,66 +151,12 @@ const initGame = (gameName: string, mode: 'game' | 'archive') => {
 		}
 	});
 
-	if (!isMobile && mode === 'archive') {
-		// in the replay page (/tablereplay), the controls are created after the initialization of the frame
-		waitForObj('#archivecontrol_editmode').then((elt) => {
-			const el = elt as HTMLElement;
-
-			// the page can be initialized several times: create the button and its listeners once
-			if (!el.querySelector(':scope > .fa-window-restore')) {
-				const fa = document.createElement('i');
-				fa.className = 'fa fa-window-restore';
-				fa.onclick = () => document.documentElement.classList.add('bgaext_archive_floating_menu');
-
-				let isDragging = false;
-				let startX: number, startY: number, initialLeft: number, initialTop: number;
-
-				el.addEventListener('mousedown', (e: any) => {
-					// the menu can only be moved once it is floating
-					if (e.target.tagName === 'A' || !document.documentElement.classList.contains('bgaext_archive_floating_menu')) {
-						return;
-					}
-
-					e.preventDefault();
-
-					isDragging = true;
-
-					startX = e.clientX;
-					startY = e.clientY;
-
-					const rect = el.getBoundingClientRect();
-					initialLeft = rect.left;
-					initialTop = rect.top;
-
-					el.style.cursor = 'grabbing';
-				});
-
-				document.addEventListener('mousemove', (e) => {
-					if (!isDragging) return;
-
-					const deltaX = e.clientX - startX;
-					const deltaY = e.clientY - startY;
-					const left = Math.max(initialLeft + deltaX, 0);
-					const top = Math.max(initialTop + deltaY, 0);
-
-					el.style.left = `${left}px`;
-					el.style.top = `${top}px`;
-					el.style.bottom = 'auto';
-					el.style.right = 'auto';
-				});
-
-				document.addEventListener('mouseup', () => {
-					if (isDragging) {
-						isDragging = false;
-						el.style.cursor = 'grab';
-					}
-				});
-				el.prepend(fa);
-			}
-		});
-	}
-
 	initDarkMode(config, gameName);
+
+	// the page may have its own header for the game, with the selector (message listener of the top frame)
+	if (window.frameElement?.closest(gameFrameContainerSelector)) {
+		window.parent.postMessage({ bgaextFrameGame: gameName }, window.location.origin);
+	}
 	setHtmlGameClass();
 };
 
@@ -214,7 +178,10 @@ const manageLocationChange = (pathname: string) => {
 			gameName = 'studio';
 		}
 
-		initDarkMode(config, gameName);
+		// the table view and the replay get the selector of their game from the game frame (message listener above)
+		if (!['tableview', 'tablereplay'].includes(pageName)) {
+			initDarkMode(config, gameName);
+		}
 
 		return 'studio';
 	}
@@ -291,7 +258,11 @@ const manageLocationChange = (pathname: string) => {
 	}
 
 	initChatIcon(config);
-	initDarkMode(config, 'general');
+
+	// the replay page gets the selector of its game from the game frame (message listener above)
+	if (pageName !== 'tablereplay') {
+		initDarkMode(config, 'general');
+	}
 
 	setHtmlClass(pageName);
 
@@ -513,9 +484,9 @@ const initPage = () => {
 	});
 };
 
-if (isTopFrame || isGameFrame) {
-	config.init().then(initPage);
-}
+// also waited for by the message listener of the top frame
+const configReady = (isTopFrame || isGameFrame) ? config.init() : undefined;
+configReady?.then(initPage);
 
 document.addEventListener('bga_ext_update_config', (data) => {
 	const key = (data as CustomEvent).detail.key as string;

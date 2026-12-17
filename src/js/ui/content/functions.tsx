@@ -8,7 +8,7 @@ import {
 import { setFloatingRightMenu } from './rightMenu/functions';
 import { initBugMessage } from './studio/functions';
 import { initGameListObserver } from './gameList/functions';
-import { initDarkMode } from './darkMode/functions';
+import { initDarkMode, removeDarkMode } from './darkMode/functions';
 import ConfirmationPopup from './misc/ConfirmationPopup';
 import InformationPopup from './misc/InformationPopup';
 import { waitForObj } from '../../utils/misc/wait';
@@ -760,5 +760,6 @@ export {
 	setEloStyle,
 	setBeginnerStatusStyle,
 	initDarkMode,
+	removeDarkMode,
 	displayInformationPopup
 };

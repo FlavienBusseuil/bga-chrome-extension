@@ -5,6 +5,7 @@ import Configuration from "../../../config/configuration";
 import { getGameConfig } from "../../../config/games";
 import { getExtensionVersion, isMobile } from "../../../utils/browser";
 import { i18n } from "../../../utils/browser/i18n";
+import { gameFrameSelector } from "../../../utils/constants";
 import { setDarkStyle } from "./darkStyleFunctions";
 import { changeDarkBrightness, changeDarkColors } from "./darkColors";
 
@@ -27,6 +28,13 @@ const useDebouncedSave = (save: () => void, deps: unknown[]) => {
   useEffect(() => () => pendingSave.current?.(), []);
 };
 import "../../../../css/modeSelector.css";
+
+// in a page with its own header for the game (replay, table view of the studio), the selector is in this header
+// and the game is in a frame of the same origin
+const getGameDocuments = () => {
+  const frame = document.querySelector<HTMLIFrameElement>(gameFrameSelector);
+  return frame?.contentDocument?.body ? [document, frame.contentDocument] : [document];
+};
 
 const isGeneralMode = (gameName: string) => {
   return ["general", "studio"].includes(gameName);
@@ -100,7 +108,7 @@ const ModeSelector = (props: ModeSelectorProps) => {
   }, [gameName, darkMode, darkModeNative]);
 
   useEffect(() => {
-    changeDarkColors(darkColorHue, darkColorSaturation);
+    getGameDocuments().forEach(doc => changeDarkColors(darkColorHue, darkColorSaturation, doc));
   }, [darkColorHue, darkColorSaturation]);
 
   useDebouncedSave(() => {
@@ -113,9 +121,9 @@ const ModeSelector = (props: ModeSelectorProps) => {
 
   useEffect(() => {
     if (darkModeNative) {
-      changeDarkBrightness(100);
+      getGameDocuments().forEach(doc => changeDarkBrightness(100, doc));
     } else if (brightness) {
-      changeDarkBrightness(brightness);
+      getGameDocuments().forEach(doc => changeDarkBrightness(brightness, doc));
     }
   }, [brightness, darkModeNative]);
 
