@@ -1,0 +1,17 @@
+{
+	"customBack": true,
+	"recommendedColor": {
+		"hue": 351,
+		"saturation": 30
+	},
+	"playersTextColor": [
+		".cb-seat[style*=\"{{player_color}}\"] .cb-seat-name"
+	],
+	"sideMenu": {
+		"playerPanel": "cb-seat-{{player_id}}",
+		"iconBackground": "#b8475a",
+		"iconBackgroundDark": "#8e3a48",
+		"iconColor": "#eee",
+		"iconColorDark": "#eee"
+	}
+}

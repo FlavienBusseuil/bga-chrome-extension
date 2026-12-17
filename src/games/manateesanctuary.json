@@ -1,0 +1,5 @@
+{
+	"playersBorder": [
+		".ms-player-table[style*=\"{{player_color}}\"] .ms-viewing-badge"
+	]
+}

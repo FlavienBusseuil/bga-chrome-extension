@@ -1,0 +1,59 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+
+	/* white labels and veils */
+	.zone-title {
+		background: var(--dark-back);
+		color: hsl(34 73% 60%);
+	}
+
+	/* grey #646363 */
+	#custom-game-area .zone-title {
+		color: var(--light-80) !important;
+	}
+
+	.cst-block,
+	.card-stock .slot,
+	html #custom-game-area .cstm-player-hand .player-discard.popover-deck:not(:has(> .bga-cards_card)) {
+		background: var(--dark-back-50);
+	}
+
+	.deck[data-empty=true],
+	html #custom-game-area .cstm-player-hand .player-discard.popover-deck:not(:has(> .bga-cards_card)) {
+		outline-color: hsl(0 0% 100% / .4);
+	}
+
+	#generalactions .show-player-tableau,
+	#generalactions .show-player-tableau a {
+		color: var(--light-80);
+	}
+
+	.important-msg-negative {
+		background-color: hsl(0 100% 30%);
+	}
+
+	.cstm-deck-counter.low-deck {
+		--bga_cards_text-color: var(--red-80);
+	}
+
+	/* card choices */
+	.card-choice-panel .choice-panel-title {
+		background-color: var(--dark-20);
+		color: var(--light-80);
+	}
+
+	.card-choice-panel .card-choice-option {
+		background: hsl(60 9% 22%);
+		border-color: hsl(0 0% 100% / .2);
+
+		&:hover {
+			background: hsl(77 91% 25%);
+		}
+	}
+}
+
+html[data-theme="dark"] .bga-help_popin-button {
+	color: var(--light-80);
+}

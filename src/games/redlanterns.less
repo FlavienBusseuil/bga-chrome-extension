@@ -1,0 +1,115 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.rl-card:before,
+	.rl-board:before {
+		.reduceBrightness();
+		z-index: 4;
+	}
+
+	.rl-emblem {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+
+	#rl-game,
+	.rl-block-label,
+	#rl-hand-bar > .rl-block-label,
+	#rl-hand-toggle,
+	#rl-hand-mini > .rl-panel-none,
+	#rl-score-recap table,
+	.rl-pound-modal-desc {
+		color: var(--light-80);
+	}
+
+	/* dark red labels #8c2f24 */
+	.rl-zone-label,
+	#rl-score-recap > .rl-block-label {
+		color: hsl(7 60% 68%);
+	}
+
+	.player-board .rl-panel-label,
+	.rl-panel-label {
+		color: var(--light-50);
+	}
+
+	.rl-panel-none {
+		color: var(--light-80);
+	}
+
+	.rl-player-name {
+		text-shadow: none;
+	}
+
+	/* dark separators and empty slots */
+	.rl-empty-slot,
+	.rl-pile-box,
+	.rl-player-area .rl-empty-slot,
+	.rl-player-area .rl-pile-box,
+	.rl-stack:empty {
+		border-color: hsl(0 0% 100% / .35);
+	}
+
+	#rl-center .rl-empty-slot {
+		border-color: rgba(255, 241, 209, .5);
+	}
+
+	.rl-area-head,
+	#rl-hand-bar {
+		border-bottom-color: hsl(0 0% 100% / .3);
+	}
+
+	#rl-score-recap td,
+	#rl-score-recap th {
+		border-bottom-color: hsl(0 0% 100% / .2);
+	}
+
+	#ebd-body.notouch-device #rl-hand-toggle:hover {
+		background: hsl(0 0% 100% / .1);
+	}
+
+	/* white veils */
+	#rl-score-recap,
+	#rl-picker,
+	.rl-face-down-warning {
+		background: var(--dark-back);
+	}
+
+	#rl-score-recap .rl-score-total {
+		background: rgba(140, 47, 36, .3);
+	}
+
+	/* chips #f4ead2 */
+	.rl-chip {
+		background: hsl(43 63% 15%);
+		border-color: hsl(43 40% 35%);
+		color: var(--light-80);
+	}
+
+	#ebd-body.notouch-device .rl-chip:hover {
+		background: hsl(40 100% 20%);
+	}
+
+	.rl-chip:active {
+		background: hsl(43 59% 12%);
+	}
+
+	/* tooltips #fff8e8 */
+	.rl-tt {
+		background: hsl(40 100% 10%);
+		color: var(--light-80);
+	}
+
+	.rl-tt-title,
+	.rl-tt-label {
+		color: var(--light-80);
+	}
+
+	.rl-tt-meta {
+		color: var(--light-50);
+	}
+}

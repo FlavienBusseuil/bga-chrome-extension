@@ -1,0 +1,102 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.card,
+	.tokenpoints,
+	.victory,
+	.jetoncollection,
+	.biganimal,
+	.tt_image {
+		filter: var(--ext-bright);
+	}
+
+	.center_board_gfx:before {
+		.reduceBrightness();
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+
+	/* white veils */
+	.d_playerboard {
+		background-color: var(--dark-back);
+	}
+
+	.drawpiles {
+		background-color: var(--dark-back-50);
+	}
+
+	.drawpiles.zoomed,
+	#ebd-body.mobile_portrait .drawpiles.zoomed {
+		background-color: var(--dark-20);
+	}
+
+	/* brown texts #753015 */
+	.uitext {
+		color: hsl(17 67% 65%);
+	}
+
+	#ebd-body.mobile_portrait .round_text {
+		color: var(--light-80);
+	}
+
+	#ebd-body.mobile_portrait .round_text.final {
+		color: var(--red-80);
+	}
+
+	.bigversus {
+		background-color: hsl(33 21% 15% / .67);
+	}
+
+	.bubble {
+		background: var(--dark-20);
+		color: var(--light-80);
+		outline-color: var(--light-50);
+	}
+
+	#settings-controls-container .row-data .row-label {
+		color: var(--light-80);
+	}
+
+	/* tooltips */
+	.tt_outer {
+		background: var(--dark-20);
+		color: var(--light-80);
+	}
+
+	/* score lines */
+	.score_line,
+	.afterscore .score_line {
+		background: hsl(0 0% 15% / .89);
+		color: var(--light-80);
+	}
+
+	/* own buttons */
+	.bgabutton.bgabutton_orange {
+		.orangeButton();
+
+		&:hover {
+			.orangeButtonOver();
+		}
+	}
+
+	.bgabutton.bgabutton_white {
+		.defaultButton();
+		outline: none;
+
+		&:hover {
+			.defaultButtonOver();
+		}
+	}
+}
+
+/* black honor token: thin light outline */
+html[data-theme=dark].bgaext_dark .tokenpoints.honneur {
+	filter: var(--highlight-min);
+}
+
+html[data-theme=dark].bgaext_dark.bgaext_bright .tokenpoints.honneur {
+	filter: var(--highlight-min) var(--ext-bright);
+}

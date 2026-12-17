@@ -1,0 +1,67 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.potio-card,
+	.potio-card-mini,
+	.potio-victory-card,
+	#potio-deck:has(> .potio-deck-card):before,
+	#potio-deck:has(> .potio-deck-card):after,
+	.potio-has-cards:before,
+	.potio-has-cards:after {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+
+	/* white veils of the player zones */
+	#potio-game #potio-players [data-seat] {
+		background: var(--dark-back-50) !important;
+
+		/* frame in the player color (color of the seat set by playersTextColor) */
+		&:before {
+			border-color: currentColor;
+		}
+	}
+
+	#potio-game #potio-players[data-spectator=false] [data-seat].potio-player-self {
+		background: var(--dark-back) !important;
+	}
+
+	/* potion workshop: light groups #b1cbd0, current one #f3f8f7 */
+	#potio-game :is(#potio-potion-builder, #potio-opponent-potion-builder) > .potio-potion-groups > div {
+		background: hsl(190 21% 22%) !important;
+		border-color: hsl(0 0% 100% / .2) !important;
+		color: var(--light-80);
+	}
+
+	#potio-game #potio-opponent-potion-builder[data-stage=first] > .potio-potion-groups > div:first-child,
+	#potio-game #potio-opponent-potion-builder[data-stage=second] > .potio-potion-groups > div:nth-child(2),
+	#potio-game #potio-opponent-potion-builder[data-stage=third] > .potio-potion-groups > div:nth-child(3),
+	#potio-game #potio-potion-builder[data-stage=first] > .potio-potion-groups > div:first-child,
+	#potio-game #potio-potion-builder[data-stage=second] > .potio-potion-groups > div:nth-child(2),
+	#potio-game #potio-potion-builder[data-stage=third] > .potio-potion-groups > div:nth-child(3) {
+		background: hsl(168 33% 32%) !important;
+	}
+
+	/* empty piles and counters */
+	.potio-deck-empty,
+	.potio-victory-empty,
+	.potio-panel-victory-pile > .potio-victory-empty {
+		background: var(--dark-back-50);
+		border-color: hsl(0 0% 100% / .3);
+		color: var(--light-80) !important;
+	}
+
+	.potio-panel-victory-count {
+		color: var(--light-80);
+	}
+
+	/* deck counter: light label #f5eee3 */
+	#potio-game #potio-deck-counter {
+		background: hsl(36 30% 10%);
+		border: 1px solid hsl(0 0% 100% / .4);
+		color: var(--light-80) !important;
+	}
+}

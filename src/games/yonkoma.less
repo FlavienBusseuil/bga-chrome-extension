@@ -1,0 +1,19 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+	#yk-svg,
+	.yk-mini {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* own dark green background */
+	.titleBarBorder();
+
+	.yk-zoom-btn {
+		background: hsl(41 60% 20%);
+		border-color: hsl(0 0% 100% / .3);
+		color: var(--light-80);
+	}
+}

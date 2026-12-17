@@ -1,0 +1,39 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.hu_cards,
+	.hu_logcards,
+	.hu_help_cards,
+	.hu_mini_cards {
+		filter: var(--ext-bright);
+	}
+
+	#scorepad_id:before {
+		.reduceBrightness();
+		border-radius: inherit;
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* own dark background of the game (lines pattern) */
+	.titleBarBorder();
+
+	.player_deck {
+		background-color: var(--dark-20);
+	}
+
+	/* help popup, light blue #c0d9fa */
+	.modal-content {
+		background: hsl(214 83% 15%);
+		border-color: hsl(204 30% 40%);
+
+		.close,
+		.tooltip_bigtitle,
+		.tooltip_title,
+		.tooltip_subtitle,
+		.tooltip_desc {
+			color: var(--light-80);
+		}
+	}
+}

@@ -1,0 +1,40 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.nar_card .bga-cards_card-side,
+	.nar_money,
+	.nar_income {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* own parchment background */
+	.titleBarBorder();
+
+	/* help popin */
+	#popin_bgaHelpDialog {
+		--background-color: var(--dark-20);
+		color: var(--light-80);
+	}
+
+	/* company colors (inline), lighter */
+	.nar_colorLog {
+		&[style*="green"] {
+			color: hsl(120 100% 40%) !important;
+		}
+
+		&[style*="purple"] {
+			color: hsl(300 100% 65%) !important;
+		}
+
+		&[style*="red"] {
+			color: var(--red-80) !important;
+		}
+
+		&[style*="blue"] {
+			color: hsl(240 100% 75%) !important;
+		}
+	}
+}

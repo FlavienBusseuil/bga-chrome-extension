@@ -1,0 +1,84 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	#game_play_area img:not(.sparks-track-meeple),
+	#sparks-final-scoring img {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	.titleBarBorder();
+
+	/* light grey grid #b8b8b8 */
+	#ebd-body {
+		background-color: hsl(0 0% 16%);
+		background-image: repeating-linear-gradient(0deg, transparent 0 358px, hsl(0 0% 100% / .08) 359px 360px), repeating-linear-gradient(90deg, transparent 0 478px, hsl(0 0% 100% / .08) 479px 480px);
+	}
+
+	.sparks-player-nav,
+	.sparks-jump,
+	.sparks-jump:is(:active, :focus, :hover, :visited),
+	.sparks-robot-count strong {
+		color: var(--light-80);
+	}
+
+	/* robot counts of the player panels */
+	.sparks-robot-count-red {
+		color: var(--red-80);
+	}
+
+	.sparks-robot-count-green {
+		color: hsl(115 48% 60%);
+	}
+
+	.sparks-robot-count-blue {
+		color: hsl(206 76% 65%);
+	}
+
+	/* labels of the card areas #f4e9c3 */
+	.sparks-player-card-area h4 {
+		background: hsl(47 72% 15%);
+		border-color: hsl(0 0% 100% / .3);
+		color: var(--light-80);
+	}
+
+	/* hand drawer */
+	#sparks-hand-zone {
+		background: hsl(39 64% 16% / .97);
+	}
+
+	#sparks-hand-toggle {
+		background: hsl(43 25% 30%);
+	}
+
+	/* final scoring #e3e3e3 */
+	#sparks-final-scoring {
+		background: hsl(0 0% 15%);
+		color: var(--light-80);
+
+		table,
+		td,
+		th {
+			border-color: hsl(0 0% 40%);
+		}
+
+		thead th {
+			border-bottom-color: hsl(0 0% 50%);
+		}
+	}
+
+	.sparks-final-scoring-total {
+		background: hsl(0 0% 24%);
+	}
+
+	#sparks-final-scoring-close {
+		color: var(--light-80);
+
+		&:focus-visible,
+		&:hover {
+			background: hsl(0 0% 30%);
+		}
+	}
+}

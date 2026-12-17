@@ -1,0 +1,40 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.cb-card:not(.cb-empty),
+	.cb-tt-img.cb-tt-art {
+		filter: var(--ext-bright);
+	}
+
+	.cb-card.cb-unplayable {
+		filter: grayscale(.65) brightness(.72) var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* bordeaux #7d1527 of the game, replaced by the dark background of BGA (inline style) */
+	background: hsl(351 71% 19%) !important;
+
+	.cb-root,
+	.cb-viewport,
+	.cb-table {
+		background: hsl(351 71% 19%);
+	}
+
+	.titleBarBorder();
+
+	/* beige seats #e6ceb0, own seat #f2e3c6, target hover #f7dfa6 */
+	.cb-seat {
+		--cb-seat-bg: hsl(33 56% 15%);
+		color: var(--light-80);
+	}
+
+	.cb-seat-me {
+		--cb-seat-bg: hsl(39 63% 20%);
+	}
+
+	.cb-seat.cb-target:hover {
+		background: hsl(42 84% 25%);
+	}
+}

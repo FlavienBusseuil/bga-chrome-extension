@@ -1,0 +1,42 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.fcl-sheet__paper:before,
+	.fcl-result__card:before {
+		.reduceBrightness();
+		z-index: 1;
+	}
+
+	.fcl-result__card {
+		position: relative;
+	}
+
+	/* the dice in the truck follow its filter */
+	.fcl-truck,
+	.fcl-die:not(.fcl-truck .fcl-die) {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* own dark background of the game (blue banner) */
+	.titleBarBorder();
+
+	/* cream labels (#fbf7ea) */
+	#fcl-round,
+	.fcl-sheet__name,
+	.fcl-timer {
+		background: hsl(46 67% 14%);
+		color: var(--light-80);
+	}
+
+	.fcl-timer__bar {
+		background: hsl(45 33% 30%);
+	}
+
+	.fcl-timer--up,
+	.fcl-timer--urgent .fcl-timer__text {
+		color: var(--red-80);
+	}
+}

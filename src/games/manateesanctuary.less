@@ -1,0 +1,134 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.ms-card,
+	.ms-bonus-card {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+
+	/* bright sky of the game area (on #game_play_area, out of reach of "overlay"): inverted copy */
+	#game_play_area {
+		isolation: isolate;
+
+		&:before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background: inherit;
+			filter: invert(1) hue-rotate(180deg);
+			pointer-events: none;
+		}
+	}
+
+	/* texts on the sky */
+	#ms-status,
+	.ms-board-res,
+	.ms-res,
+	.ms-res b,
+	.ms-aid-bag,
+	.ms-stat > span,
+	.ms-stat > span.ms-total-label,
+	.ms-panel-sum,
+	.ms-player-table.ms-viewing:not(.ms-me) .ms-viewing-badge,
+	#ms-hand-wrap,
+	#ms-hand-wrap > strong,
+	.ms-pile,
+	.ms-pile-head,
+	.ms-solo-draft,
+	.ms-solo-draft-head > strong {
+		color: var(--light-80);
+		text-shadow: none;
+	}
+
+	.ms-board-res .ms-res + .ms-res:before {
+		color: var(--light-50);
+	}
+
+	.ms-player-aid-btn,
+	.ms-round-log-btn {
+		color: hsl(195 69% 65%);
+
+		&:focus-visible,
+		&:hover {
+			color: hsl(195 69% 75%);
+		}
+	}
+
+	.ms-feed-warn,
+	.ms-res b.ms-feed-warn,
+	.ms-res b.ms-space-warn {
+		color: hsl(26 94% 60%);
+	}
+
+	.ms-res b.ms-space-ok {
+		color: hsl(142 65% 55%);
+	}
+
+	.ms-res b.ms-space-crit,
+	.ms-pending-label,
+	.ms-challenge-failed {
+		color: var(--red-80);
+	}
+
+	.ms-panel-sum .ms-stat-total {
+		border-left-color: hsl(0 0% 100% / .25);
+	}
+
+	/* light rock of the hand and the piles */
+	#ms-hand-wrap,
+	.ms-pile,
+	.ms-solo-draft {
+		background: var(--dark-back-50);
+		border-color: hsl(0 0% 100% / .2);
+
+		&:before {
+			box-shadow: inset 0 0 0 100vmax hsl(194 45% 9% / .7);
+		}
+	}
+
+	#ms-hand,
+	.ms-pile-cards,
+	.ms-solo-pair {
+		background: var(--dark-back-50);
+		border-color: hsl(0 0% 100% / .2);
+	}
+
+	/* white veils of the sanctuary cells */
+	.ms-cell {
+		background: var(--dark-back-50);
+	}
+
+	.ms-cell.ms-occupied {
+		background: var(--dark-back);
+	}
+
+	.ms-cell.ms-legal {
+		background: hsl(137 61% 32%);
+
+		&:hover {
+			background: hsl(140 58% 26%);
+		}
+	}
+
+	.ms-cell.ms-place-confirm {
+		background: hsl(38 100% 30%);
+	}
+
+	/* red box to assign the manatees */
+	.ms-assign-box {
+		background: hsl(0 100% 10%);
+	}
+
+	.ms-assign-head {
+		color: var(--red-80);
+	}
+
+	.ms-assign-hint {
+		color: var(--light-80);
+	}
+}

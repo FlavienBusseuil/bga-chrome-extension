@@ -1,0 +1,6 @@
+{
+	"customBack": true,
+	"playersOutline": [
+		"#deck_{{player_id}}_cont"
+	]
+}

@@ -12,6 +12,7 @@ Find the games that became visible to the players since the last check (new, or 
 - `yarn dev` must be running (a `node scripts/finalizeGamesBuild.js build/dev --watch` process): otherwise ask the user to start it.
 - The Playwright MCP (`local/playwright-mcp.json`) loads `build/dev`. Its profile must be logged in on BGA: logged out, BGA redirects to `fr.boardgamearena.com`, not matched by the manifest, and the extension doesn't run. If `globalUserInfos.user_infos` is missing or the html has no `bgaext_*` class, ask the user to log in in the Playwright window.
 - Page loads often hang in dev mode: retry the navigation once before looking for another cause.
+- "Browser is already in use for …\local\playwright-profile": another browser still holds the profile. Close it without asking (stop the browser processes whose command line contains `playwright-profile`), then navigate again to open a new session.
 
 ## 2. List of the games
 
@@ -69,6 +70,8 @@ Pitfalls met on previous games:
 - A blurry text on a button of the game: a `.bgabutton` with its own light background and dark text gets the dark outline (`text-shadow`) of the dark mode; give it the closest mixin (`.defaultButton()` for a grey one, e.g. `.sort_button` of `nine`). Also look for the black frames of the game (`border: 3px solid #000`…), invisible on the dark background: lighten them, matching the other frames of the game if it has some.
 - The own dark mode of a game (`html[data-theme=dark]`, `body.bgaDarkMode` in its CSS) is not always right: check each of its changes on a screenshot, e.g. texts made light while their image stays light (the coordinates on the wooden frame of `tanbo`: back to the dark color of the light mode).
 - The selection or focus marks drawn in black (`box-shadow: 0 0 0 3px #1a1a1a`, `outline: … #1a1a1a` on a selected tile, card…) vanish on the dark background: look for them in the CSS of the game (`selected`, `:focus-visible`, `active`) and set them to `var(--light-80)` (e.g. `.gfe-tray-tile-selected` of `greetingsfromearth`).
+- A hit of the automatic text check on a light label is not a pass by itself: look where the label sits. On an image of the game, keep it; alone on the dark background (a counter next to a pile, e.g. `#potio-deck-counter`), invert it (see `CLAUDE.md`).
+- The player-color check also covers the colors passed through a CSS variable of an ancestor (`--ms-player-color` on the player table, used by the `border-left` of a badge in `manateesanctuary`): read the computed colors of the descendants, not only the inline styles.
 - A replay runs the version of the game of the day it was played (`version=` in the URL): an alpha replay may show elements that the current version doesn't have anymore.
 6. If the game needs nothing (already dark, or correct with the general dark mode), create no file and say it.
 

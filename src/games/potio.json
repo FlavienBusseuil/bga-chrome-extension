@@ -1,0 +1,6 @@
+{
+	"playersTextColor": [
+		"#potio-game #potio-players [data-seat][style*=\"{{player_color}}\"]",
+		"#potio-game #potio-players [data-seat][style*=\"{{player_color}}\"] > h3"
+	]
+}
