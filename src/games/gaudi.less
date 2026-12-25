@@ -1,0 +1,69 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.game-board:before,
+	.gdi-player-board:before {
+		.reduceBrightness();
+	}
+
+	.hand-card,
+	.gdi-chimney-tile {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+
+	/* white veils and dark texts of the zones */
+	#gdi-game-holder {
+		--gdi-zone-bg: var(--dark-back-50);
+		--gdi-zone-text: var(--light-80);
+	}
+
+	.gdi-gaudi-zone-trencadis-set {
+		background: hsl(0 0% 100% / .08) !important;
+		border-color: hsl(0 0% 100% / .2) !important;
+	}
+
+	#gdi-round-indicator {
+		background-color: var(--dark-back);
+		color: var(--light-80);
+
+		.gdi-game-mode-help {
+			border-color: hsl(16 59% 60%);
+			color: hsl(16 59% 60%);
+
+			&:focus-visible,
+			&:hover {
+				background-color: hsl(16 59% 34%);
+				color: #fff;
+			}
+		}
+
+		.gdi-round-dot {
+			border-color: hsl(16 59% 55%);
+		}
+
+		.gdi-round-dot.filled {
+			background-color: hsl(16 59% 55%);
+		}
+	}
+
+	/* table of the game modes */
+	.gdi-game-mode-dialog-content .gdi-game-mode-table {
+
+		th,
+		td {
+			border-bottom-color: hsl(0 0% 100% / .2);
+		}
+
+		.gdi-mode-current {
+			background-color: hsl(16 59% 50% / .2);
+		}
+
+		thead .gdi-mode-current {
+			color: hsl(16 59% 65%);
+		}
+	}
+}

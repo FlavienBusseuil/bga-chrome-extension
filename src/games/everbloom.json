@@ -1,0 +1,17 @@
+{
+	"playersBack": [
+		".EVBplayerName[style*=\"#{{player_color}}\"]"
+	],
+	"recommendedColor": {
+		"hue": 35,
+		"saturation": 22
+	},
+	"sideMenu": {
+		"playerPanel": ".EVBplayer",
+		"iconBackground": "#4a4690",
+		"iconBackgroundDark": "#3a3678",
+		"iconColor": "#eee",
+		"iconColorDark": "#eee",
+		"css": "#bga-jump-to_controls, .bga-jump-to_controls { display: none; } .desktop_version #game_play_area { padding-left: 50px; }"
+	}
+}

@@ -1,0 +1,46 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	#mus-board-art:before {
+		.reduceBrightness();
+	}
+
+	.mus-card {
+		filter: var(--ext-bright) drop-shadow(0 1px 1px rgba(0, 0, 0, .35));
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	--mus-quiet: #bdb6ab;
+	/* own dark background of the game, replaced by the dark background of BGA (inline style) */
+	background-color: #50575a !important;
+
+	.titleBarBorder();
+
+	/* light labels of the players */
+	.mus-side-name span {
+		background: var(--dark-20);
+		color: var(--light-80);
+	}
+
+	#mus-strip-deck .mus-deck-count {
+		color: var(--light-80);
+	}
+
+	#mus-hand-area {
+		background: hsl(42 10% 16% / .96);
+		border-color: hsl(42 20% 50% / .5);
+	}
+
+	/* black dashes of the empty places */
+	.mus-column:empty:before {
+		border-color: hsl(0 0% 100% / .3);
+	}
+
+	.mus-column.mus-target-dead,
+	.mus-column.mus-target-dead:empty:before {
+		border-color: hsl(0 0% 100% / .35);
+		outline-color: hsl(0 0% 100% / .35);
+	}
+}

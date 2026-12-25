@@ -1,0 +1,32 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.llama-card,
+	.llama-pass-card {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	background-color: #1f284f !important;
+
+	.titleBarBorder();
+
+	/* white outline of the names */
+	.llama-name {
+		-webkit-text-stroke: 0 !important;
+	}
+
+	/* light score sheet, inverted (tinted: dark blue instead of black) */
+	#llama-scorepad {
+		background: hsl(44 45% 88%);
+		filter: invert(1) hue-rotate(180deg);
+
+		/* names with the color of the panels */
+		.playername,
+		th span[style*="color"] {
+			filter: invert(1) hue-rotate(180deg);
+		}
+	}
+}

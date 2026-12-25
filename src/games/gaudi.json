@@ -1,0 +1,9 @@
+{
+	"playersBack": [
+		".gdi-player-area-dot[style*=\"{{player_color_rgb}}\"]"
+	],
+	"sideMenu": {
+		"playerPanel": ".gdi-player-area",
+		"css": ".gdi-tab-bar { display: none !important; } html { --gdi-tab-bar-space: 50px !important; }"
+	}
+}

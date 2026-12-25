@@ -1,0 +1,6 @@
+{
+	"customBack": true,
+	"playersOutline": [
+		"#myth-seat-{{player_id}} .pantheon-board"
+	]
+}

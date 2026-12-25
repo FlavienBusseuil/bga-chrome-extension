@@ -1,0 +1,61 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	#tdu-board:before {
+		.reduceBrightness();
+	}
+
+	.tdu-card {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+
+	.titleBarBorder();
+
+	/* dark blue texts with a white glow */
+	.tdu-label {
+		color: var(--light-80);
+		text-shadow: none;
+	}
+
+	.tdu-hslot.tdu-empty {
+		background: hsl(0 0% 100% / .08);
+		border-color: hsl(0 0% 100% / .3);
+	}
+
+	#tdu-drawn {
+		background: hsl(218 73% 45% / .25);
+		border-color: hsl(218 73% 60% / .7);
+	}
+
+	#tdu-drawn:not(.tdu-empty) {
+		border-color: transparent;
+	}
+
+	#tdu-my-status.tdu-preview {
+		color: hsl(42 100% 55%);
+	}
+
+	.tdu-plan-toggle {
+		color: var(--light-80);
+	}
+
+	/* messages */
+	.tdu-banner,
+	.tdu-verified {
+		background: hsl(218 30% 15% / .95);
+		color: var(--light-80);
+	}
+
+	.tdu-verified {
+		color: hsl(135 56% 60%);
+	}
+
+	.tdu-bubble {
+		background: var(--dark-20);
+		color: var(--light-80);
+	}
+}

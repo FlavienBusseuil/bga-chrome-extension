@@ -1,0 +1,28 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.cln-card,
+	.cln-hidden-hand,
+	#cln-discard {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+
+	.titleBarBorder();
+
+	/* large bright areas with the colors of the players */
+	.cln-stacks {
+		box-shadow: inset 0 0 0 100vmax #0007;
+	}
+
+	/* names on a vivid blue background */
+	.cln-player-name {
+		--strip1: #161d4a;
+		--strip2: #0f1440;
+		background-color: #0f1440;
+		text-shadow: none;
+	}
+}

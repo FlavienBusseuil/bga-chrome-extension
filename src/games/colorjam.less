@@ -1,0 +1,123 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	#colorjam_board,
+	#colorjam_tool_row {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+
+	/* the light colors of the game come back with the dark mode of the extension (no "dark" class) */
+	#colorjam_picker.colorjam_picker_writing {
+		background: #000;
+		color: #fff;
+
+		.colorjam_challenge_note {
+			color: #bbb;
+		}
+	}
+
+	/* light notebook of the challenges, with its lines */
+	.colorjam_notebook {
+		background-color: hsl(48 10% 15%) !important;
+		color: var(--light-80);
+	}
+
+	.colorjam_challenge_block:not(.colorjam_notebook),
+	.colorjam_my_challenges:not(.colorjam_notebook) {
+		background: var(--dark-back);
+		color: var(--light-80);
+	}
+
+	.colorjam_challenge_owner {
+		text-shadow: none;
+	}
+
+	.colorjam_challenge_none,
+	.colorjam_challenge_note,
+	.colorjam_challenge_counter {
+		color: var(--light-60);
+	}
+
+	.colorjam_check {
+		background: var(--dark-10);
+		border-color: var(--light-60);
+	}
+
+	.colorjam_draft_btn:hover .colorjam_check {
+		border-color: hsl(222 72% 65%);
+	}
+
+	.colorjam_challenge_input {
+		background: var(--dark-10);
+		border-color: var(--light-50);
+		color: var(--light-80);
+	}
+
+	/* ratings at the end */
+	.colorjam_rating_choice {
+		background: var(--dark-20);
+		border-color: var(--light-50);
+		color: var(--light-80);
+
+		&:hover {
+			background: var(--dark-40);
+		}
+
+		&[aria-pressed=true],
+		&[aria-pressed=true]:hover {
+			background: hsl(222 60% 25%);
+			border-color: hsl(222 72% 60%);
+		}
+	}
+
+	.colorjam_share_message {
+		color: var(--light-80);
+		text-shadow: none;
+
+		&.colorjam_share_error {
+			color: var(--red-80);
+		}
+	}
+
+	/* menus of the painting tools */
+	.colorjam_draft_chooser,
+	.colorjam_paint_menu,
+	#colorjam_paint_controls:before,
+	#colorjam_paint_controls .colorjam_paint_btn {
+		background: var(--dark-20);
+	}
+
+	#colorjam_paint_controls .colorjam_paint_btn {
+		border-color: var(--dark-40);
+
+		&:hover {
+			background: var(--dark-40);
+		}
+	}
+
+	#colorjam_paint_controls .colorjam_paint_toggle,
+	.colorjam_paint_menu .colorjam_paint_menu_item {
+		color: var(--light-80);
+	}
+
+	.colorjam_paint_menu .colorjam_paint_menu_item:hover,
+	.colorjam_paint_menu .colorjam_paint_menu_item:focus-visible {
+		background: hsl(0 0% 100% / .1);
+	}
+
+	.colorjam_paint_menu .colorjam_paint_menu_item.colorjam_selected {
+		background: hsl(222 60% 25%);
+	}
+
+	/* black focus marks */
+	.colorjam_rating_choice:focus-visible,
+	#colorjam_paint_controls .colorjam_paint_btn:focus-visible,
+	.colorjam_draft_btn:focus-visible,
+	.colorjam_tool_cell.colorjam_slot_next:focus-visible {
+		outline-color: var(--light-80);
+	}
+}

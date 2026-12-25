@@ -1,0 +1,77 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.mainboard:before,
+	.mat_boat:before {
+		.reduceBrightness();
+	}
+
+	.card_pano,
+	.card_bonus,
+	.card_rock,
+	.rock_back,
+	.card_dock,
+	.dock_back,
+	.card_automa,
+	.automa_back,
+	.card_difficulty {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	--ext-overlay-color: #fff6;
+
+	.titleBarBorder();
+
+	/* names above the player boards, without the outline of the game */
+	.tableau:before {
+		text-shadow: none !important;
+	}
+
+	.panorama_column > .panorama_slot {
+		border-color: hsl(0 0% 100% / .35);
+	}
+
+	/* light buttons */
+	.board_layout_controls .layout_button,
+	.hand_button {
+		background: var(--dark-20);
+		border-color: var(--dark-40);
+		color: hsl(140 34% 65%);
+
+		&:hover {
+			background: var(--dark-40);
+			border-color: var(--light-50);
+		}
+
+		&.active {
+			background: hsl(140 34% 26%);
+			border-color: hsl(140 34% 40%);
+			color: #fff;
+		}
+	}
+
+	.hand_area[data-place=floating] {
+		background-color: hsl(53 20% 18%);
+	}
+
+	.selection_area {
+		background: hsl(48 15% 16%);
+		outline: 1px solid var(--dark-40);
+	}
+
+	/* score sheet at the end, inverted except the names of the players */
+	.score-sheet {
+		filter: invert(.9) hue-rotate(180deg);
+
+		.bga-score-sheet_player-name {
+			filter: invert(1) hue-rotate(180deg);
+		}
+	}
+
+	#pile_content > * {
+		color: var(--light-80);
+	}
+}

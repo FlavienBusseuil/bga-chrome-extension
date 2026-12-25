@@ -1,0 +1,40 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.ss-score-sheet-background:before {
+		.reduceBrightness();
+	}
+
+	.ss-card,
+	.ss-ocean-board:not(:has(.ss-board-layer)) {
+		filter: var(--ext-bright);
+	}
+}
+
+/* only with the background of the game (preference) */
+html[data-theme=dark].bgaext_dark.custom-background {
+	--ext-overall-color: #000000A0;
+
+	.titleBarBorder();
+}
+
+html[data-theme=dark].bgaext_dark {
+
+	#bga-zoom_controls {
+		--bga-zoom-button-color: var(--light-80);
+	}
+
+	#jj-zoom-controls {
+		background: var(--dark-back);
+	}
+
+	.jj-card-tooltip-wrapper .jj-card-tooltip-divider {
+		background-color: var(--light-50);
+	}
+
+	#jj-preferences-panel #jj-preferences-panel-content .jj-preferences-panel-category-label {
+		background: var(--dark-20);
+		border-color: var(--dark-40);
+	}
+}

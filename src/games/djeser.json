@@ -1,0 +1,11 @@
+{
+	"customBack": true,
+	"playersTextColor": [
+		".djeser-score-sheet [style*=\"#{{player_color}}\"]",
+		".djeser-score-sheet [style*=\"{{player_color_rgb}}\"]"
+	],
+	"recommendedColor": {
+		"hue": 29,
+		"saturation": 28
+	}
+}

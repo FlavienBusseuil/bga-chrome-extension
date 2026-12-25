@@ -1,0 +1,18 @@
+{
+	"customBack": true,
+	"overlay": true,
+	"playersTextColor": [
+		".bga-score-sheet_player-name[style*=\"--player-color: #{{player_color}}\"]"
+	],
+	"recommendedColor": {
+		"hue": 170,
+		"saturation": 18
+	},
+	"sideMenu": {
+		"playerPanel": "tableau_{{player_color}}",
+		"iconBackground": "#3f8f82",
+		"iconBackgroundDark": "#2f6b62",
+		"iconColor": "#eee",
+		"iconColorDark": "#eee"
+	}
+}

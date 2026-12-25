@@ -1,0 +1,36 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.karakum-card-front,
+	.karakum-card-back,
+	.karakum-master-card,
+	.karakum-deck-pile {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	--ext-overlay-color: #fff4;
+
+	/* sand color of the game, replaced on the html by the dark background of BGA (inline style) */
+	.bgaext_overlay {
+		background-color: #d9c39a !important;
+	}
+
+	.titleBarBorder();
+
+	/* dark purple texts on the sand */
+	.karakum-label,
+	.karakum-caravan-score {
+		color: hsl(36 45% 78%);
+	}
+
+	.karakum-caravan-player-info strong {
+		text-shadow: none;
+	}
+
+	.karakum-market-slot {
+		background: hsl(0 0% 100% / .06);
+	}
+}

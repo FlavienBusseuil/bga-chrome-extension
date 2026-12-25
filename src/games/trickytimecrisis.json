@@ -1,0 +1,20 @@
+{
+	"customBack": true,
+	"playersTextColor": [
+		".cln-player-name[style*=\"{{player_color}}\" i]"
+	],
+	"playersOutline": [
+		".cln-stacks[style*=\"{{player_color}}\" i]"
+	],
+	"recommendedColor": {
+		"hue": 236,
+		"saturation": 28
+	},
+	"sideMenu": {
+		"playerPanel": "cln-player-{{player_id}}",
+		"iconBackground": "#3440a8",
+		"iconBackgroundDark": "#2b3590",
+		"iconColor": "#eee",
+		"iconColorDark": "#eee"
+	}
+}

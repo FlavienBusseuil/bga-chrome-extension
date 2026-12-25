@@ -1,0 +1,86 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.bee-market-tile img,
+	.bee-cell img,
+	.bee-hand-tile img,
+	.bee-tile-back {
+		filter: var(--ext-bright);
+	}
+
+	.bee-cell.bee-invalid img {
+		filter: grayscale(1) brightness(.76);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+
+	/* white veil of the game area, with dark brown texts */
+	#bee-play-area {
+		background: var(--dark-back-50);
+		color: var(--light-80);
+	}
+
+	.bee-market h3,
+	.bee-player-garden h3,
+	.bee-tray h3,
+	.bee-deck {
+		color: var(--light-80);
+	}
+
+	.bee-player-stats {
+		background: var(--dark-back-50);
+		border-color: hsl(39 64% 60% / .3);
+		color: var(--light-80);
+	}
+
+	.bee-winner,
+	.bee-solo-result {
+		background: hsl(47 80% 42%);
+	}
+
+	/* empty garden */
+	.bee-garden {
+		background: hsl(75 30% 20%);
+	}
+
+	.bee-cell {
+		background: hsl(81 30% 17% / .86);
+		border-color: hsl(83 25% 35%);
+
+		&.bee-available:focus-visible,
+		&.bee-available:hover {
+			background: hsl(49 70% 25%);
+		}
+	}
+
+	/* arrows to rotate a tile */
+	.bee-rotation-arrow {
+		background: hsl(47 50% 20%);
+		border-color: hsl(38 78% 45%);
+		color: hsl(47 100% 85%);
+
+		&:focus-visible,
+		&:hover {
+			background: hsl(46 70% 30%);
+			outline-color: hsl(38 78% 55%);
+		}
+	}
+
+	.bee-placement-error {
+		color: var(--red-80);
+	}
+
+	.bee-tray .bee-undo {
+		.redButton();
+
+		&:hover {
+			.redButtonOver();
+		}
+
+		&:disabled {
+			.disabledButton();
+		}
+	}
+}

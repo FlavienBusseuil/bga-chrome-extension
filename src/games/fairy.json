@@ -1,0 +1,21 @@
+{
+	"customBack": true,
+	"playersTextColor": [
+		"#fairy-scorecard-{{player_id}} .fairy-player-name"
+	],
+	"playersBack": [
+		"#fairy-score-marker-{{player_id}}"
+	],
+	"recommendedColor": {
+		"hue": 173,
+		"saturation": 25
+	},
+	"sideMenu": {
+		"playerPanel": "fairy-scorecard-{{player_id}}",
+		"iconBackground": "#3d8a7f",
+		"iconBackgroundDark": "#2f6b62",
+		"iconColor": "#eee",
+		"iconColorDark": "#eee",
+		"css": "#bga-jump-to_controls, .bga-jump-to_controls { display: none; } .desktop_version #game_play_area { padding-left: 50px; }"
+	}
+}

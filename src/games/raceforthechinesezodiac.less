@@ -1,0 +1,104 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.rfz-board-edge:before {
+		.reduceBrightness();
+	}
+
+	.rfz-wheel-art,
+	.rfz-floating-hand .rfz-digital-card,
+	.rfz-sidebar-dashboard .rfz-digital-card {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	--ext-overlay-color: #0002;
+
+	/* preference with the bright landscape */
+	&[data-rfz-background=colour] {
+		--ext-overlay-color: #fffb;
+	}
+
+	.titleBarBorder();
+
+	/* light panels, inverted; not the board and the wheel, without background */
+	.rfz-game .rfz-panel:not(.rfz-race-panel, .rfz-wheel-panel),
+	.rfz-game .rfz-race-graph,
+	.rfz-game .rfz-race-moments {
+		filter: invert(1) hue-rotate(180deg);
+
+		/* what keeps its colors */
+		img:not(.rfz-moment-art img),
+		.rfz-digital-card:not(.rfz-moment-art .rfz-digital-card),
+		.rfz-moment-art,
+		.rfz-palace-winners svg,
+		.rfz-final-player > svg {
+			filter: invert(1) hue-rotate(180deg);
+		}
+	}
+
+	/* title of the board at the end */
+	.rfz-moment-race h2 {
+		color: hsl(8 55% 70%);
+	}
+
+	.rfz-expert-energy-value {
+		background: hsl(43 30% 18%);
+		border-color: hsl(43 40% 45%);
+		color: hsl(43 60% 85%);
+	}
+
+	.rfz-floating-hand .rfz-hand-toggle {
+		background: linear-gradient(hsl(43 30% 24%), hsl(43 35% 16%));
+		color: var(--light-80);
+	}
+
+	.rfz-floating-hand .rfz-hand-toggle-icon {
+		color: hsl(202 80% 60%);
+	}
+
+	/* options and helps of the game, and their round buttons */
+	.rfz-options,
+	.rfz-reference-help,
+	#rfz-player-aid,
+	#rfz-action-aid {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	/* red titles */
+	.rfz-reference-help h3 {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	/* tooltips and animal powers opened by a click */
+	.rfz-animal-popup {
+		background-color: var(--dark-20);
+		border-color: var(--dark-40);
+		color: var(--light-80);
+	}
+
+	.rfz-animal-tooltip .rfz-power-icon-karma,
+	.rfz-animal-tooltip .rfz-power-icon-exchange {
+		filter: brightness(0) invert(.94);
+	}
+
+	.rfz-wheel-tooltip,
+	.rfz-card-tooltip-rules {
+
+		h3,
+		dt {
+			color: hsl(168 35% 60%);
+		}
+
+		h4 {
+			color: hsl(7 65% 70%);
+		}
+
+		> .rfz-rule-cost {
+			border-top-color: hsl(0 0% 100% / .2);
+			color: var(--light-60);
+		}
+	}
+}

@@ -1,0 +1,19 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.quadrikids-tile,
+	.quadrikids-card {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+
+	.titleBarBorder();
+}
+
+/* black tiles on the dark background, without hiding the outline of the selectable and selected tiles */
+:where(html[data-theme=dark].bgaext_dark) .quadrikids-tile.quadrikids-color-K {
+	outline: 1px solid var(--light-50);
+}

@@ -1,0 +1,17 @@
+{
+	"customBack": [
+		"custom-background"
+	],
+	"recommendedColor": {
+		"hue": 200,
+		"saturation": 25
+	},
+	"sideMenu": {
+		"playerPanel": "ss-player-area-{{player_id}}",
+		"iconBackground": "#2f7f9c",
+		"iconBackgroundDark": "#235f75",
+		"iconColor": "#eee",
+		"iconColorDark": "#eee",
+		"css": "#bga-jump-to_controls, .bga-jump-to_controls { display: none; } .desktop_version #game_play_area { padding-left: 50px; }"
+	}
+}

@@ -1,0 +1,45 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	#ccc_board:before,
+	.ccc_mat:before {
+		.reduceBrightness();
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+
+	#ccc_supply_label,
+	.ccc_mat_owner {
+		color: var(--light-80);
+	}
+
+	/* black pieces of the player panels */
+	.ccc_panel_icon {
+		background-color: var(--light-80);
+	}
+
+	.ccc_panel_icon.ccc_placed {
+		background-color: hsl(37 10% 40%);
+	}
+
+	#ccc_result {
+		background: var(--dark-20);
+		color: var(--light-80);
+	}
+
+	.ccc_result_table th,
+	.ccc_result_table td {
+		border-bottom-color: hsl(0 0% 100% / .2);
+	}
+
+	.ccc_result_winner {
+		background: hsl(45 100% 40% / .3);
+	}
+
+	#logs .playername,
+	.ccc_player_n {
+		text-shadow: none;
+	}
+}

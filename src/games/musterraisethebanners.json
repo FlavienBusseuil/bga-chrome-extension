@@ -1,0 +1,7 @@
+{
+	"customBack": true,
+	"playersBorder": [
+		".mus-side-name span[style*=\"{{player_color}}\"]",
+		".mus-total[style*=\"{{player_color}}\"]"
+	]
+}

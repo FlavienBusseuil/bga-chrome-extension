@@ -1,0 +1,42 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.djeser-stone-front,
+	.djeser-quarry-back,
+	.djeser-objective-card,
+	.djeser-curse-marker,
+	.djeser-boat,
+	.djeser-hidden-card {
+		filter: var(--ext-bright);
+	}
+
+	.djeser-stone.djeser-cursed .djeser-stone-front {
+		filter: grayscale(.6) brightness(.6);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* own dark background of the game, replaced by the dark background of BGA (inline style) */
+	background-color: #2a1e13 !important;
+
+	.titleBarBorder();
+
+	.djeser-name {
+		text-shadow: none;
+	}
+
+	.djeser-panel-zone {
+		--djeser-ink: #f3e6c4;
+	}
+
+	/* dark empty places, invisible on the dark sand and in the player panels */
+	.djeser-pyramid-slot:empty:before {
+		background: hsl(0 0% 100% / .08);
+	}
+
+	.djeser-revealed-title,
+	.djeser-score-sheet .djeser-score-minus {
+		color: var(--red-80);
+	}
+}

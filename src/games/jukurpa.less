@@ -1,0 +1,27 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	#jukurpa-board-image,
+	.jukurpa-player-board-image {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* own dark background of the game, replaced by the dark background of BGA (inline style) */
+	background-color: #1d222a !important;
+
+	.titleBarBorder();
+
+	/* light buttons, even in the dark mode of the game */
+	#jukurpa-zoom-controls button {
+		background: var(--dark-20);
+		border-color: var(--light-50);
+		color: hsl(147 31% 65%);
+
+		&:enabled:hover {
+			background: var(--dark-40);
+		}
+	}
+}

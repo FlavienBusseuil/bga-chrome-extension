@@ -1,0 +1,15 @@
+{
+	"customBack": true,
+	"overlay": true,
+	"recommendedColor": {
+		"hue": 36,
+		"saturation": 22
+	},
+	"sideMenu": {
+		"playerPanel": "karakum-caravan-row-{{player_id}}",
+		"iconBackground": "#8a6a3a",
+		"iconBackgroundDark": "#6b5230",
+		"iconColor": "#eee",
+		"iconColorDark": "#eee"
+	}
+}

@@ -1,0 +1,44 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.fte-card:not(.fte-unplayable),
+	.fte-deck,
+	.fte-field-tile {
+		filter: var(--ext-bright);
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	/* olive background of the game, replaced by the dark background of BGA (inline style) */
+	background-color: hsl(54 17% 20%) !important;
+
+	.titleBarBorder();
+
+	/* clans in the player panels and the logs */
+	.fte-panel-summary {
+		--fte-crane: #a65879;
+		--fte-turtle: #4bb3a7;
+		--fte-muted: var(--light-60);
+	}
+
+	.fte-log-warrior.fte-log-crane {
+		color: #a65879;
+	}
+
+	.fte-log-warrior.fte-log-turtle {
+		color: #4bb3a7;
+	}
+
+	/* light final table, inverted (tinted: dark olive instead of black) */
+	.fte-final-table,
+	.fte-final-result {
+		background: hsl(54 25% 86%);
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	/* colors of the clans */
+	.fte-final-won {
+		filter: invert(1) hue-rotate(180deg);
+	}
+}

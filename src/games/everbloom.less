@@ -1,0 +1,102 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_bright {
+
+	.EVBboard:before,
+	.EVBhabitatBoard:before,
+	.EVBbloomBoard:before {
+		.reduceBrightness();
+	}
+}
+
+html[data-theme=dark].bgaext_dark {
+	#bga-zoom_controls {
+		--bga-zoom-button-color: var(--light-80);
+	}
+
+	.EVBplayer {
+		background-color: var(--dark-back-50);
+	}
+
+	.EVBplayerName {
+		text-shadow: none;
+	}
+
+	/* player panels */
+	.EVBpanel {
+		border-bottom-color: hsl(0 0% 100% / .2);
+	}
+
+	.EVBpanelRow {
+		background: hsl(0 0% 100% / .06);
+	}
+
+	/* tooltips: colors of the game, the light ones darkened */
+	.dijitTooltipContainer .EVBtooltip,
+	.dijitTooltipContainer .EVBfactionTooltip {
+		background-color: #262350 !important;
+		border-color: hsl(0 0% 100% / .5);
+		color: var(--light-80) !important;
+
+		.EVBtipTitle,
+		.EVBtooltipName {
+			border-bottom-color: hsl(0 0% 100% / .5);
+		}
+
+		.EVBfactionRule {
+			color: var(--light-80) !important;
+		}
+
+		&.EVBreference {
+			background-color: #1f3f4e !important;
+		}
+
+		/* factions: Bats, Lemurs, Butterflies, Bees, Lizards, Hummingbirds */
+		&[style*="#231f20"] {
+			background-color: #231f20 !important;
+		}
+
+		&[style*="#6d6d6e"] {
+			background-color: #464647 !important;
+		}
+
+		&[style*="#36338d"] {
+			background-color: #36338d !important;
+		}
+
+		&[style*="#dba127"] {
+			background-color: hsl(41 71% 24%) !important;
+		}
+
+		&[style*="#98ba3c"] {
+			background-color: hsl(76 51% 21%) !important;
+		}
+
+		&[style*="#da4554"] {
+			background-color: hsl(354 67% 30%) !important;
+		}
+	}
+
+	/* light parts of the reference sheet */
+	.EVBrefSection[data-section=scoring] .EVBrefPanel {
+		background-color: hsl(40 60% 24%);
+		color: var(--light-80);
+	}
+
+	.EVBrefTies {
+		background-color: hsl(201 34% 28%);
+		color: var(--light-80);
+	}
+}
+
+/* only with the parchment of the game (preference) */
+html[data-theme=dark].bgaext_dark:is([data-background="1"], [data-background="2"]) {
+	--ext-overall-color: #000000B8;
+
+	.titleBarBorder();
+
+	/* the parchment is drawn again here, over the dark veil */
+	#page-content {
+		background: transparent !important;
+	}
+}
