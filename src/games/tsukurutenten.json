@@ -1,4 +1,7 @@
 {
 	"customBack": true,
-	"overlay": true
+	"overlay": true,
+	"playersTextColor": [
+		".ten-player-name[style*=\"{{player_color}}\" i]"
+	]
 }

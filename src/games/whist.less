@@ -1,1 +1,7 @@
 @import "./kaiser";
+
+html[data-theme=dark].bgaext_dark {
+	:is(#logs, #centertable) span[style="color:red"] {
+		color: var(--red-80) !important;
+	}
+}

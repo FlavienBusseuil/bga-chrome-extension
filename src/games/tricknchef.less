@@ -1,3 +1,5 @@
+@import "./common";
+
 html[data-theme=dark].bgaext_bright {
 
 	.tnc-card,
@@ -37,5 +39,13 @@ html[data-theme=dark].bgaext_dark {
 	#tnc-draft-area {
 		color: var(--light-80);
 		background: var(--dark-back);
+	}
+
+	#tnc-history button {
+		.defaultButton();
+
+		&:hover {
+			.defaultButtonOver();
+		}
 	}
 }

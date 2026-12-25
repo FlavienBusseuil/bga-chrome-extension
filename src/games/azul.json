@@ -17,5 +17,8 @@
 		"iconShadow": "#000",
 		"iconShadowDark": "#000",
 		"css": " "
-	}
+	},
+	"playersBorder": [
+		"#player-table-{{player_id}}"
+	]
 }

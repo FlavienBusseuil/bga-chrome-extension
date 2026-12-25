@@ -1,5 +1,8 @@
 {
 	"customBack": true,
+	"playersTextColor": [
+		".side_title.color_{{player_color}}"
+	],
 	"customPanel": true,
 	"sideMenu": {
 		"iconBackground": "#dadada",

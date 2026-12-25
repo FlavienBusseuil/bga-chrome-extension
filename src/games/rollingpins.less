@@ -10,4 +10,17 @@ html[data-theme=dark].bgaext_dark {
 		filter: var(--highlight-min);
 		box-shadow: none;
 	}
+
+	#grend {
+		color: var(--light-80);
+	}
+
+	#grend > div {
+		border-color: var(--light-50) !important;
+	}
+
+	#grend :is(.smallscore, .smallscore10) {
+		color: #000;
+		filter: invert(0.8);
+	}
 }

@@ -1,0 +1,16 @@
+@import "./common";
+
+html[data-theme=dark].bgaext_dark {
+
+	/* names of the players above and below the board */
+	#mf_zone_player_1,
+	#mf_zone_player_2 {
+		background-color: var(--dark-back);
+		color: var(--light-80);
+	}
+
+	/* black player in the logs */
+	#logs .playername[style*="color:#333"] {
+		color: var(--light-60) !important;
+	}
+}

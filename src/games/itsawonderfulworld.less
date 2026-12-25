@@ -3,10 +3,6 @@
 html[data-theme=dark].bgaext_dark {
 	--ext-overall-color: #000000A0;
 
-	.player-board:not(#iww-info):not(#spectatorbox):before {
-		filter: grayscale(1);
-	}
-
 	#player_boards .player-name {
 		text-shadow: none;
 		background-color: var(--dark-back);
@@ -21,9 +17,18 @@ html[data-theme=dark].bgaext_dark {
 		filter: none;
 	}
 
+	/* light titles on the image of the panel, darkened */
+	.player-board:not(#iww-info):not(#spectatorbox):before {
+		filter: grayscale(1) brightness(.5);
+	}
+
+	.player-board:not(#iww-info):not(#spectatorbox) {
+		text-shadow: 0 0 2px #000, 0 0 1px #000;
+	}
+
 	.iww-resources,
 	.player_score {
-		color: #000;
+		color: var(--light-80);
 	}
 
 	/* #iww-tab-all: black text in the own dark mode of the game */

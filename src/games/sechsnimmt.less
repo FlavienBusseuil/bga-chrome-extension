@@ -1,6 +1,14 @@
 @import "./common";
 
 html[data-theme=dark].bgaext_dark {
+	/* light slots of the cards, under the names of the players */
+	.player_card_wrap,
+	.cardspace.empty_slot {
+		background-image: none;
+		background-color: var(--dark-back-50);
+		outline: 1px solid var(--dark-40);
+	}
+
 	.card_played {
 		background: none var(--dark-40);
 	}

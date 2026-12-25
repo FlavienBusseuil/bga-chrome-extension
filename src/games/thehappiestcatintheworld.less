@@ -36,7 +36,7 @@ html[data-theme=dark].bgaext_dark {
 	}
 
 	#THC-table .gamezone .title {
-		color: #000 !important;
+		color: var(--light-80) !important;
 	}
 
 	.card-stock.deck {
@@ -50,5 +50,11 @@ html[data-theme=dark].bgaext_dark {
 
 	.firstPlayerPlaceHolder #firstPlayerToken {
 		filter: var(--highlight-min);
+	}
+
+	/* bright player frames: same colors, darkened */
+	#THC-table .gamezone .title,
+	#THC-table .gamezone .gamezone-footer {
+		background-image: linear-gradient(#0009, #0009);
 	}
 }

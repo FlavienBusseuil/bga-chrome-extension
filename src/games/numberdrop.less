@@ -1,6 +1,6 @@
 @import "./common";
 
-#bgaext_dark-switch {
+#darkmode-switch {
 	display: none;
 }
 
@@ -10,4 +10,10 @@ div.preference_choice:has(> div > div > select#preference_control_100) {
 
 div.preference_choice:has(> div > div > select#preference_fontrol_100) {
 	display: none;
+}
+
+html[data-theme=dark].bgaext_dark {
+	.sheet-player-scores {
+		color: var(--light-80);
+	}
 }

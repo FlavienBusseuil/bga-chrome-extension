@@ -1,7 +1,7 @@
 @import "./common";
 
 html[data-theme=dark].bgaext_dark {
-	#overall-content[style^="background"]:before {
+	#overall-content[style*="background"]:before {
 		content: "";
 		background: #000000A0;
 		position: absolute;
@@ -21,5 +21,9 @@ html[data-theme=dark].bgaext_dark {
 
 	.card {
 		color: #000;
+	}
+
+	#logs span[style*="#272c72"] {
+		color: #8f95e6 !important;
 	}
 }

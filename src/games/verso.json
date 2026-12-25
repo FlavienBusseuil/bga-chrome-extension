@@ -1,4 +1,7 @@
 {
 	"customBack": true,
-	"overlay": true
+	"overlay": true,
+	"playersTextColor": [
+		"#player-table-{{player_id}} .name-wrapper .name"
+	]
 }

@@ -28,6 +28,14 @@ Then run `node .claude/skills/bga-new-games/compare.js temp/playwright/bga-games
 
 Without a previous snapshot (`local/bga-games.tsv`), every game without a file is listed: don't handle them all, ask the user.
 
+Order of the games: the most played first. Open `https://boardgamearena.com/audiencelist` and click the "Tous les jeux" tab ("Vos jeux" is selected by default): it lists the games by audience of the month, the most played at the top. The ids in this order:
+
+```js
+() => [...document.querySelectorAll('.audience-page__row a.gamename')].map(a => new URL(a.href).searchParams.get('game'))
+```
+
+Handle the new games in this order (the ones missing from the page last) and list them in the same order in the report.
+
 ## 3. Files without a game
 
 For each one, open `/gamepanel?game={id}`:

@@ -2,11 +2,6 @@
 
 html[data-theme=dark].bgaext_dark {
 
-	#pr_open_hands_button .pr_icon,
-	#pr_information_button .pr_icon {
-		filter: invert(0.7);
-	}
-
 	.pr_player_tableau:before {
 		background-color: var(--dark-back);
 	}
@@ -77,5 +72,13 @@ html[data-theme=dark].bgaext_dark {
 	.pr_header,
 	.pr_cell {
 		border-color: var(--light-50) !important;
+	}
+
+	/* set to black by the dark mode of the game */
+	#pr_information_modal_content span,
+	.pr_deck_counter span,
+	.pr_player_tableau_title .pr_title,
+	.pr_player_tableau_title .pr_counter {
+		color: var(--light-80);
 	}
 }

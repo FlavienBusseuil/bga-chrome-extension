@@ -30,4 +30,9 @@ html[data-theme=dark].bgaext_dark {
 	#player_boards div:has(> .location) {
 		filter: var(--drop-shadow-min);
 	}
+
+	/* bright player areas: same color, darkened */
+	.player[id^="player_"] {
+		background-image: linear-gradient(#0009, #0009) !important;
+	}
 }

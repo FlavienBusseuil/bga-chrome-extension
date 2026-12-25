@@ -10,4 +10,14 @@ html[data-theme=dark].bgaext_dark {
 	.totr_railhouse {
 		filter: var(--drop-shadow);
 	}
+
+	.totr_b_and_o_shares_ctr,
+	:is(#logs, #page-title) [style^="color: var(--color_b_and_o)"] {
+		color: #4a9fd0 !important;
+	}
+
+	.totr_prr_shares_ctr,
+	:is(#logs, #page-title) [style^="color: var(--color_prr)"] {
+		color: var(--red-80) !important;
+	}
 }

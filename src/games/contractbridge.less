@@ -14,4 +14,12 @@ html[data-theme=dark].bgaext_dark {
 	[style^="color:black"] {
 		text-shadow: var(--text-w-shadow);
 	}
+
+	:is(#logs, #centertable) .suit_log[style*="color:red"] {
+		color: var(--red-80) !important;
+	}
+
+	:is(#logs, #centertable) .suit_log[style*="color:blue"] {
+		color: #6565ff !important;
+	}
 }

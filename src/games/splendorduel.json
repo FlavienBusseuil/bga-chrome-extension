@@ -1,5 +1,11 @@
 {
 	"customBack": true,
+	"playersBorder": [
+		"#player-table-{{player_id}}"
+	],
+	"playersTextColor": [
+		"#player-table-{{player_id}}-name"
+	],
 	"sideMenu": {
 		"playerPanel": "player-table-{{player_id}}",
 		"boardPanel": "cards-wrapper",

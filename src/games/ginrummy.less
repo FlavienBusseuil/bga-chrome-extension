@@ -2,12 +2,17 @@
 
 html[data-theme=dark].bgaext_dark {
 
-	#overall-content[style^="background"],
-	#overall-content[style^="background"]>* {
+	#overall-content[style*="background"],
+	#overall-content[style*="background"]>* {
 		filter: invert(1);
 	}
 
 	.player-name {
 		text-shadow: none !important;
+	}
+
+	#logs span[style^="color:red"],
+	#logs span[style^="color: red"] {
+		color: var(--red-80) !important;
 	}
 }

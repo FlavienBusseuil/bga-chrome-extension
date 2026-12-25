@@ -63,6 +63,11 @@ html[data-theme=dark].bgaext_dark {
 		filter: invert(0.8);
 	}
 
+	/* already white in the dark edition */
+	&[data-dark-edition=true] #zoom-wrapper #zoom-controls {
+		filter: none;
+	}
+
 	#monster-pick .monster-group,
 	#table #table-center #full-board #board #twoPlayersVariant-message {
 		background: var(--dark-back);

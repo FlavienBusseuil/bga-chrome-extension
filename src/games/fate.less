@@ -11,4 +11,14 @@ html[data-theme=dark].bgaext_dark {
 	.miniboard>:not(.miniboard_banner):before {
 		will-change: transform;
 	}
+
+	/* monster names, too dark on the logs */
+	#logs span[style^="color:#0a2202"] b,
+	#logs span[style^="color:#226622"] b {
+		color: #6bb86b;
+	}
+
+	#logs span[style^="color:#6c3483"] b {
+		color: #b27fc9;
+	}
 }

@@ -13,8 +13,7 @@ html[data-theme=dark].bgaext_dark {
 		color: var(--light-80);
 	}
 
-	#right_ranks,
-	#bottom_ranks {
-		color: var(--red-50);
+	:is(#right_ranks, #bottom_files) > div {
+		color: var(--red-80) !important;
 	}
 }

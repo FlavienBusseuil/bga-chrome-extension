@@ -1,3 +1,7 @@
 {
-	"customBack": true
+	"customBack": true,
+	"customDarkMode": {
+		"className": "darkmode",
+		"applyGeneralCss": true
+	}
 }

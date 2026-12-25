@@ -1,5 +1,9 @@
 {
 	"customBack": true,
+	"customDarkMode": {
+		"className": "darkmode",
+		"applyGeneralCss": true
+	},
 	"sideMenu": {
 		"playerPanel": "sheet-{{player_id}}",
 		"iconBackground": "#ffffff"

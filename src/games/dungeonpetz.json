@@ -1,5 +1,8 @@
 {
 	"customBack": true,
+	"playersTextColor": [
+		".side_title.color_{{player_color}}"
+	],
 	"sideMenu": {
 		"boardPanel": "progress_board",
 		"playerPanel": ".player-board-dp > .shopping-cart-wrapper > .side_title",
